@@ -1,5 +1,11 @@
 # Versionsverlauf
 
+## 4.2.5 – Dezember 2026
+
+- **Realistische Prognose für lange Rennen:** Ab 15 km zeigt die App neben dem Potenzial aus dem Leistungsindex eine Prognose «realistisch». Sie berücksichtigt Wochenumfang (letzte 6 Wochen), lange Läufe (letzte 10 Wochen), Decoupling der langen Läufe und Rennerfahrung auf der Distanz. Beim Halbmarathon macht das typischerweise 0–4 % aus, beim Marathon bis gut 10 %.
+- **Zielkurs:** «auf Kurs / in Reichweite / ambitioniert» misst neu an der realistischen Prognose am Renntag, also mit den geplanten Einheiten bis dahin. Die Zielkarte zeigt Potenzial, heute realistisch, am Renntag und was noch fehlt (z. B. «noch 2 lange Läufe ab 28 km»).
+- Renntag-Plan, Rennkarten und Rennauswertung rechnen mit der realistischen Prognose. Trainingstempi bleiben beim Leistungsindex.
+
 ## 4.2.4 – November 2026
 
 - **Laufen statt Alternativtraining:** Steht Alternativtraining im Plan (geplant oder vom Plan angepasst, z. B. wegen hoher Belastung) und du warst trotzdem laufen, lässt sich der Lauf jetzt normal erfassen. Eine Lauf-Datei bleibt ein Lauf, auch wenn du über «Alternativtraining erfassen» importierst. Im Alternativ-Formular steht neu «Laufen» als erste Sportart und macht daraus ein Lauf-Formular, mit Distanz, Dauer und Puls übernommen. Der Lauf zählt als Einheit dieses Tages (mit Feedback und Hinweis, die nächsten Tage locker zu halten).

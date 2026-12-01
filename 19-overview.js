@@ -11,7 +11,7 @@ function goalStrip(){const t=today(),race=mainRace(S);
   const dd=daysBetween(t,race.date),w=planWeek(t),k=courseOf(race),c=ctxFor(S);
   const total=S.plan.weeks.length?daysBetween(S.plan.startMonday,race.date):1,done=clamp(daysBetween(S.plan.startMonday,t)/Math.max(1,total),0,1);
   const phase=w?(isSpec(w)?`${T('Woche','Week')} ${specNo(w)}/${specCount()} · ${PH[w.phase]}`:phaseLabel(w)):'';
-  const pr=k?`${T('Prognose','Prediction')} <b>${fmtTime(k.pr)}</b> · ${T('Ziel','goal')} ${fmtTime(k.goal)} <em class="gs ${k.st}">${k.txt}</em>`:showPred(race.dist)?`${T('Prognose','Prediction')} <b>${fmtTime(predict(c.vd,race.dist))}</b>`:'';
+  const pr=k?`${predTxt(race.dist,race.date)} · ${T('Ziel','goal')} ${fmtTime(k.goal)} <em class="gs ${k.st}">${k.txt}</em>`:showPred(race.dist)?predTxt(race.dist,race.date):'';
   const r=15,cc=+(2*Math.PI*r).toFixed(1);
   return`<div class="gwrap"><button class="gstrip" data-act="tab" data-v="races"><span class="gd"><b>${dd}</b><small>${dd===1?T('Tag','day'):T('Tage','days')}</small></span>
     <span class="gm"><b>${esc(race.name)}</b><span>${fk(race.dist)} km · ${fdate(race.date)}${phase?' · '+phase:''}</span>${pr?`<span>${pr}</span>`:''}</span>

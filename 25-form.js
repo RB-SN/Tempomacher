@@ -2,7 +2,7 @@
 // plain-language summary on top of Form: the 3–5 things that matter, with a traffic light
 function formSummary(){const out=[],t=today();
   const m=curGoal()||mainRace(S),k=courseOf(m&&m.date>=t?m:null);
-  if(k)out.push([k.st==='ok'?'good':k.st==='near'?'warn':'bad',T(`Ziel ${m.virtual?'':'«'+esc(m.name)+'» '}${k.txt}: Prognose ${fmtTime(k.pr)}, Ziel ${fmtTime(k.goal)}.`,`Goal ${m.virtual?'':'«'+esc(m.name)+'» '}${k.txt}: prediction ${fmtTime(k.pr)}, goal ${fmtTime(k.goal)}.`)]);
+  if(k)out.push([k.st==='ok'?'good':k.st==='near'?'warn':'bad',T(`Ziel ${m.virtual?'':'«'+esc(m.name)+'» '}${k.txt}: Prognose am Renntag ${fmtTime(k.pr)}, Ziel ${fmtTime(k.goal)}.`,`Goal ${m.virtual?'':'«'+esc(m.name)+'» '}${k.txt}: race-day prediction ${fmtTime(k.pr)}, goal ${fmtTime(k.goal)}.`)]);
   const ef=allRuns().filter(l=>l.done&&!isIv(l)&&effOf(l)).map(effOf);
   if(ef.length>=6){const d=(avg(ef.slice(-3))/avg(ef.slice(-8,-3))-1)*100;
     out.push(d>=2?['good',T(`Effizienz steigt (${pctTxt(d)}): Du läufst bei gleichem Puls schneller.`,`Efficiency rising (${pctTxt(d)}): you run faster at the same heart rate.`)]:d<=-3?['warn',T(`Effizienz sinkt (${pctTxt(d)}). Häufig: Müdigkeit, wenig Schlaf, Hitze. Achte auf Erholung.`,`Efficiency falling (${pctTxt(d)}). Often: fatigue, little sleep, heat. Mind your recovery.`)]:['',T(`Effizienz stabil (${pctTxt(d)}).`,`Efficiency stable (${pctTxt(d)}).`)])}

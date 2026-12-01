@@ -1,10 +1,10 @@
 /* ---- today ---- */
 // "am I on track?": goal versus today's prediction; the longer until race day, the more improvement is still realistic
-function courseOf(r){if(!r||!r.goal||!showPred(r.dist)||r.date<today())return null;const pr=predict(ctxFor(S).vd,r.dist),q=pr/r.goal-1,wk=Math.max(0,daysBetween(today(),r.date)/7),room=Math.min(.06,.01+wk*.0025);
+function courseOf(r){if(!r||!r.goal||!showPred(r.dist)||r.date<today())return null;const PR=predReal(r.dist,r.date),pr=PR.race,q=pr/r.goal-1,wk=Math.max(0,daysBetween(today(),r.date)/7),room=Math.min(.06,.01+wk*.0025);
   const st=q<=0?'ok':q<=room?'near':'far';
-  return{st,pr,goal:r.goal,gap:Math.round(pr-r.goal),txt:st==='ok'?T('auf Kurs ✓','on track ✓'):st==='near'?T('in Reichweite','within reach'):T('ambitioniert','ambitious'),
+  return{st,pr,pot:PR.pot,now:PR.now,miss:PR.miss,goal:r.goal,gap:Math.round(pr-r.goal),txt:st==='ok'?T('auf Kurs ✓','on track ✓'):st==='near'?T('in Reichweite','within reach'):T('ambitioniert','ambitious'),
     note:st==='ok'?T('Deine aktuelle Form reicht schon für das Ziel. Jetzt geht es ums Bestätigen und gesund ankommen.','Your current form already meets the goal. Now it is about confirming it and arriving healthy.'):st==='near'?T(`Noch ${fmtTime(Math.abs(pr-r.goal))} schneller nötig. Mit konsequentem Training bis zum Renntag realistisch.`,`Still ${fmtTime(Math.abs(pr-r.goal))} faster needed. Realistic with consistent training until race day.`):T(`Noch ${fmtTime(Math.abs(pr-r.goal))} schneller nötig. Bis zum Renntag sind realistisch etwa ${fmtTime(goalReal(pr,r.goal,wk).best)} möglich. Der Renntag-Plan startet darum mit einem realistischen Tempo; die Renntempo-Tests zeigen, ob mehr drin ist.`,`Still ${fmtTime(Math.abs(pr-r.goal))} faster needed. That is a lot for the remaining time; a slightly lower goal may make sense. The reviews show whether the gap closes.`)}}
-function courseChip(r,dark){const k=courseOf(r);if(!k)return'';return`<div class="course ${k.st}${dark?' dk':''}"><span>${T('Ziel','Goal')} <b>${fmtTime(k.goal)}</b></span><span>${T('Prognose','Prediction')} <b>${fmtTime(k.pr)}</b></span><em>${k.txt}</em></div>`}
+function courseChip(r,dark){const k=courseOf(r);if(!k)return'';return`<div class="course ${k.st}${dark?' dk':''}"><span>${T('Ziel','Goal')} <b>${fmtTime(k.goal)}</b></span><span>${T('Am Renntag','On race day')} <b>${fmtTime(k.pr)}</b></span><em>${k.txt}</em></div>`}
 function heroHTML(){
   const t=today(),race=mainRace(S),c=ctxFor(S);
   if(S.plan.mode==='fit'||(race&&race.date<t&&S.plan.weeks.some(w=>w.genMode==='keep'&&w.monday<=t)&&!(S.races||[]).some(r=>r.date>=t&&prioOf(r)==='A')))return(race&&race.date<t&&daysBetween(race.date,t)<=21&&S.plan.mode!=='fit'?goalDoneHTML(race):'')+heroFit();
@@ -15,7 +15,7 @@ function heroHTML(){
   const total=S.plan.weeks.length?daysBetween(S.plan.startMonday,race.date):1,done=clamp(daysBetween(S.plan.startMonday,t)/Math.max(1,total),0,1);
   const phase=w?(isSpec(w)?`Woche ${specNo(w)}/${specCount()} · ${PH[w.phase]}${w.recovery?' (Entlastung)':''}`:phaseLabel(w)+(w.recovery?' (Entlastung)':'')):'';
   return`<div class="hero">${TRACK}<div class="hero-grid"><div class="big">${dd}</div><div><div class="lbl">${dd===1?T('Tag bis','Day until'):T('Tage bis','Days until')}${race.virtual?T(' zum Zieltest',' the goal test'):''}</div><div class="race">${esc(race.name)}</div>
-    <div class="sub">${fk(race.dist)} km · ${fdate(race.date)}${showPred(race.dist)&&!race.goal?` · Prognose ${fmtTime(predict(c.vd,race.dist))}`:''}</div></div></div>${courseChip(race,true)}
+    <div class="sub">${fk(race.dist)} km · ${fdate(race.date)}${showPred(race.dist)&&!race.goal?` · ${predTxt(race.dist,race.date).replace(/<\/?b>/g,'')}`:''}</div></div></div>${courseChip(race,true)}
     <div class="progtrail">${trailSVG(10,Math.max(1,Math.round(done*10)),'var(--hot)','rgba(255,255,255,.22)')}${FLAG}</div><div class="prog-l"><span>${phase}</span><span>Ziel</span></div>${heroNote()}${heroLinks(race)}</div>`;
 }
 // race-day plan close to the race; the next other race in one line

@@ -283,6 +283,19 @@ Jeder Lauf hat ein **Gesamt** (Distanz, Dauer, Ø Puls mit Ein- und Auslaufen) u
 - **Lauf-Geh:** Zwei Tempo-Gruppen, die langsamere unter 2 m/s; mindestens 3 Gehpausen von je 20 s und zusammen mindestens 6 % der Laufzeit. Pace, Puls und Effizienz gelten für die Laufabschnitte; Decoupling wird nicht bewertet.
 - **Mehrere Dateien:** Werden zu einem Lauf zusammengefügt (Distanzen aneinandergehängt, die Lücke zwischen den Dateien zählt nicht). Dateien, die mehr als 6 Stunden auseinanderliegen, werden nicht verbunden.
 
+### Realistische Prognose (ab 15 km)
+
+Die Daniels-Umrechnung gilt nur, wenn man für die Zieldistanz gleich gut trainiert ist wie für die gemessene Distanz. Darum kommt ab 15 km ein Zuschlag in % der Zeit dazu (zwischen 10 und 21.1 km eingeblendet, beim Marathon voll):
+
+| Faktor | Halbmarathon | Marathon |
+|---|---|---|
+| Wochenumfang (Ø letzte 6 Wochen; am Renntag die 6 Wochen vor dem Tapering) unter dem Richtwert | bis 3 % (Richtwert 50 km) | bis 7 % (Richtwert 70 km) |
+| Weniger als 3 lange Läufe in 10 Wochen (ab 16 bzw. 28 km; ab 85 % zählt halb) | bis 2 % | bis 4 % |
+| Decoupling der langen Läufe (Median) über 5 % / über 8 % | 0.5 / 1 % | 1 / 2 % |
+| Noch kein Rennen über mindestens 90 % der Distanz | 0.5 % | 1.5 % |
+
+«Am Renntag» rechnet die geplanten Einheiten bis zum Rennen mit ein (mehr als 8 Wochen vorher zählt das Decoupling halb). Der Zielkurs misst an diesem Wert. Trainingstempi bleiben beim Leistungsindex.
+
 ## 10. Formwerte
 
 - **Effizienz-Index** = Geschwindigkeit (km/h) ÷ genutzte Herzfrequenzreserve, also (HF − Ruhepuls) ÷ (HFmax − Ruhepuls). Es gibt drei getrennte Werte, die nur untereinander verglichen werden:

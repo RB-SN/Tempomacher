@@ -154,7 +154,7 @@ function coreEdit(l){const c=l.core,ty=logType(l),o={core:c||null,rw:l.rw||null,
   return o}
 // a race logged with its core part: becomes the race result (best time, review) unless one was entered already
 function raceFromCore(x,date){const r=(S.races||[]).find(q=>q.date===date),c=x.core;if(!r||!c||Math.abs(c.km-r.dist)>r.dist*.02)return;x.raceId=r.id;if(r.res&&r.res.sec)return;
-  r.res={sec:c.sec,hr:c.hr||null,h1:c.h1||null,gain:x.gain!=null?x.gain:null,cond:[],rpe:x.rpe||null,pred:showPred(r.dist)?Math.round(predict(vdotOf(S),r.dist)):null,at:Date.now()}}
+  r.res={sec:c.sec,hr:c.hr||null,h1:c.h1||null,gain:x.gain!=null?x.gain:null,cond:[],rpe:x.rpe||null,pred:showPred(r.dist)?Math.round(predReal(r.dist).now):null,at:Date.now()}}
 function raceLog(r){const l=S.logs[r.date];if(l&&(l.raceId===r.id||logType(l)==='race'))return l;return(S.extra||[]).find(e=>e.raceId===r.id||e.date===r.date&&logType(e)==='race')||null}
 // several run files chosen at once: one run, in time order
 async function readRuns(list){if(list.length<2)return readActivity(list[0]);const R=[];for(const f of list){const a=await readActivity(f);if(a.raw)R.push(a)}

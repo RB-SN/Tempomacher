@@ -3,7 +3,7 @@
    chased from the start. Fuelling (Jeukendrup 2014; ACSM/IOC consensus): under ~75 min nothing needed; half marathon 30–60 g
    carbohydrate per hour, marathon 60–90 g/h (start at 60 if not trained), 400–800 ml fluid per hour. Carbohydrate loading for
    races over 90 min: 8–10 g/kg body weight per day for the last 36–48 h; breakfast 2–4 h before with 1–4 g/kg. */
-function raceDay(r){const c=ctxFor(S),d=r.dist,pred=showPred(d)?Math.round(predict(c.vd,d)):null,tests=lastTests(r),te=tests.length?tests[tests.length-1].e:null;
+function raceDay(r){const c=ctxFor(S),d=r.dist,pred=showPred(d)?Math.round(predReal(d).now):null,tests=lastTests(r),te=tests.length?tests[tests.length-1].e:null;
   const wl=Math.max(0,daysBetween(today(),r.date)/7),G=r.goal&&pred?goalReal(pred,r.goal,wl):null;
   let tgt=r.goal||pred,src='goal';
   if(G&&(G.st==='far'||G.st==='off')){tgt=Math.max(r.goal,G.best);src='form'}
@@ -354,7 +354,7 @@ ui.auth={mode:Object.keys(a.users).length?'login':'create',name:'',pw:'',pw2:'',
     const hr=f.hr===''?null:+f.hr;if(hr!=null&&!(hr>=80&&hr<=230))return err(T('Puls zwischen 80 und 230.','Heart rate between 80 and 230.'));
     let h1=null;if(String(f.h1||'').trim()){h1=parseDur(String(f.h1).trim());if(!h1||Number.isNaN(h1)||h1<sec*.35||h1>sec*.65)return err(T('Die Zeit der 1. Hälfte passt nicht zur Endzeit.','The first-half time does not fit the finish time.'))}
     const gain=f.gain===''||f.gain==null?null:Math.round(pnum(f.gain));if(!f.rpe)return err(T('Bitte antippen, wie anstrengend das Rennen war (1–10).','Please tap how hard the race was (1–10).'));const rpe=+f.rpe;
-    const pred=r.res&&r.res.pred?r.res.pred:showPred(r.dist)?Math.round(predict(vdotOf(S),r.dist)):null;
+    const pred=r.res&&r.res.pred?r.res.pred:showPred(r.dist)?Math.round(predReal(r.dist).now):null;
     r.res={sec,hr,h1,gain:Number.isNaN(gain)?null:gain,cond:f.cond,rpe,pred,at:Date.now()};
     // also as a training entry (load, entries, milestones)
     const ps=planSession(r.date),lg=raceLog(r);let x={s:ps&&ps.type==='race'?ps:{type:'race',title:r.name,km:r.dist,zone:'Z5'},done:true,type:'race',km:r.dist,sec,pace:Math.round(sec/r.dist),hr,rpe,gain:r.res.gain,elev:r.res.gain!=null?elevIdx(r.res.gain):0,src:'race',raceId:r.id,at:Date.now()};

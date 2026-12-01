@@ -263,7 +263,7 @@ function goalCard(){
   const txt=S.plan.mode==='fit'?T(`Fit werden & bleiben: Ziel-Umfang ${fi.km} km pro Woche (≈ ${fi.min} min), danach Erhalt.`,`Get & stay fit: target volume ${fi.km} km per week (≈ ${fi.min} min), then maintenance.`)
     :g?T(`${esc(g.name)} · Zieltest am ${fdate(g.date)}`,`${esc(g.name)} · goal test on ${fdate(g.date)}`)
     :m&&m.date>=t?T(`Rennen: ${esc(m.name)} am ${fdate(m.date)}`,`Race: ${esc(m.name)} on ${fdate(m.date)}`):T('Kein aktives Ziel. Der Plan hält deine Form.','No active goal. The plan keeps your form.');
-  return`<div class="card stack" style="gap:10px" id="goalCard"><div class="spread"><h3>${T('Dein Ziel','Your goal')}</h3><button class="btn small ghost" data-act="goalOpen">${T('Ändern','Change')}</button></div><p class="muted" style="margin:0;font-size:14.5px">${txt}</p>${(()=>{const r=g||(m&&m.date>=t?m:null),k=courseOf(r);return k?courseChip(r)+`<p class="hint" style="margin:0">${k.note}</p>`:''})()}</div>`;
+  return`<div class="card stack" style="gap:10px" id="goalCard"><div class="spread"><h3>${T('Dein Ziel','Your goal')}</h3><button class="btn small ghost" data-act="goalOpen">${T('Ändern','Change')}</button></div><p class="muted" style="margin:0;font-size:14.5px">${txt}</p>${(()=>{const r=g||(m&&m.date>=t?m:null),k=courseOf(r);return k?courseChip(r)+`<p class="hint" style="margin:0">${k.note}</p>`+realHint(r,k):''})()}</div>`;
 }
 
 function zoneTools(){const M=S.profile.zonesManual;
@@ -404,7 +404,7 @@ function renderTabs(){
   t.innerHTML=`<div class="in">${tabs.map(([k,l])=>`<button data-act="tab" data-v="${k}" ${ui.tab===k?'aria-current="page"':''}>${ICONS[k]}${l}</button>`).join('')}</div>`;
 }
 function render(){try{renderInner();addInfo($('#app'))}catch(e){showFatal((e&&e.stack)||e)}}
-const APP_VER='4.2.4';
+const APP_VER='4.2.5';
 const footer=()=>`<footer class="copy">© ${new Date().getFullYear()} Ramon Betschart. Alle Rechte vorbehalten.<br><span style="opacity:.7">Version ${APP_VER}</span></footer>`;
 function renderInner(){
   if(S)migrate();

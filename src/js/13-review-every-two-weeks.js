@@ -11,9 +11,10 @@ function qualSamples(end){const from=addD(end,-28);
     return{ty,impl,hrOk,rpeOk,hard,thr:QTHR.includes(ty)}})}
 function evaluateWeek(mon,nw=2){
   const dates=[...Array(7*nw)].map((_,i)=>addD(mon,i)),end=addD(mon,7*nw);
-  const planned=dates.map(d=>planSession(d)).filter(s=>s&&!['race','rest','alt','fun'].includes(s.type));
+  const illD=d=>{const h=healthState(d);return!!(h&&h.phase==='ill')};
+  const planned=dates.filter(d=>!illD(d)||S.logs[d]).map(d=>planSession(d)).filter(s=>s&&!['race','rest','alt','fun'].includes(s.type));
   const logs=dates.map(d=>S.logs[d]).filter(Boolean),done=logs.filter(l=>l.done);
-  const skips=logs.filter(l=>!l.done),sick=skips.filter(l=>l.reason==='sick').length,tired=skips.filter(l=>l.reason==='tired').length;
+  const skips=logs.filter(l=>!l.done),sick=skips.filter(l=>l.reason==='sick').length+dates.filter(d=>illD(d)&&!S.logs[d]).length,tired=skips.filter(l=>l.reason==='tired').length;
   const doneP=dates.filter(d=>{const s=planSession(d),l=S.logs[d];return s&&l&&l.done&&!['race','rest','alt','fun'].includes(s.type)}).length;
   const cis=dates.map(d=>S.checkins[d]).filter(Boolean);
   const notes=[];const vd=vdotOf(S);

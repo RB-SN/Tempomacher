@@ -11,7 +11,7 @@ function goalStrip(){const t=today(),race=mainRace(S);
   const dd=daysBetween(t,race.date),w=planWeek(t),k=courseOf(race),c=ctxFor(S);
   const total=S.plan.weeks.length?daysBetween(S.plan.startMonday,race.date):1,done=clamp(daysBetween(S.plan.startMonday,t)/Math.max(1,total),0,1);
   const phase=w?(isSpec(w)?`${T('Woche','Week')} ${specNo(w)}/${specCount()} · ${PH[w.phase]}`:phaseLabel(w)):'';
-  const pr=k?`${T('Prognose','Prediction')} <b>${fmtTime(k.pr)}</b> · ${T('Ziel','goal')} ${fmtTime(k.goal)} <em class="gs ${k.st}">${k.txt}</em>`:showPred(race.dist)?`${T('Prognose','Prediction')} <b>${fmtTime(predict(c.vd,race.dist))}</b>`:'';
+  const pr=k?`${predTxt(race.dist,race.date)} · ${T('Ziel','goal')} ${fmtTime(k.goal)} <em class="gs ${k.st}">${k.txt}</em>`:showPred(race.dist)?predTxt(race.dist,race.date):'';
   const r=15,cc=+(2*Math.PI*r).toFixed(1);
   return`<div class="gwrap"><button class="gstrip" data-act="tab" data-v="races"><span class="gd"><b>${dd}</b><small>${dd===1?T('Tag','day'):T('Tage','days')}</small></span>
     <span class="gm"><b>${esc(race.name)}</b><span>${fk(race.dist)} km · ${fdate(race.date)}${phase?' · '+phase:''}</span>${pr?`<span>${pr}</span>`:''}</span>
@@ -50,6 +50,7 @@ function renderHome(){
   const reauth=sync==='auth'?`<button class="nudge" data-act="logout"><b>${T('Bitte neu anmelden','Please sign in again')}</b>${T('Passwort geändert oder Anmeldung abgelaufen','Password changed or sign-in expired')}<span>›</span></button>`:'';
   const P=S.pause,pz=P&&P.to>=addD(t,-1)&&P.from<=addD(t,13)?`<div class="nudge" style="background:color-mix(in srgb,var(--z1) 18%,var(--surface))"><b>${P.from>t?T('Pause ab ','Break from ')+fdate(P.from):T('Pause','Break')} · ${pauseL()[P.reason||'other']}</b>${P.to>=t?T(' bis ',' until ')+fdate(P.to):T(' · Wiedereinstieg läuft',' · returning')}<span>${P.to>=t?`<button class="link" data-act="pauseEnd">${T('Früher zurück','Back earlier')}</button>`:''}</span></div>`:'';
   const wkP=planWeek(cw),wDone=Math.round(weekDoneKm(cw)),wPlan=wkP?Math.round(wkP.km):0;
+  if(S.profile.layout!=='classic')return homeV3(reauth+pz);
   return`<div class="hm">${reauth}${pz}${healthNote()}${introCard()}
     ${painFlag()}${todayBlock()}
     ${goalStrip()}
@@ -61,5 +62,5 @@ function renderHome(){
     ${runs.length?tilesHTML2():''}
     ${outlookHTML()||nextLine}
     ${S.profile.home?'':`<button class="link" style="align-self:flex-start" data-act="yearOpen">${T('Wohnort eintragen für den Städtevergleich ›','Add your home town for the city comparison ›')}</button>`}
-    ${foldsHTML}</div>${fabHTML()}`;
+    ${foldsHTML}</div>${(()=>{const s0=t>=S.plan.startMonday?effective(t).s:null;return s0&&s0.type!=='rest'&&!S.logs[t]?'':fabHTML()})()}`;
 }

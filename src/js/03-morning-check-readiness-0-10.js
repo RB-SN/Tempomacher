@@ -112,6 +112,7 @@ function effective(date){
     notes.push(T(`Belastung hoch: ${g.sig.join(', ')}. Darum ${al?'locker Alternativtraining':'ein Ruhetag'} statt ${base.title}. Die Fitness bleibt, die Ermüdung sinkt; danach geht der Plan normal weiter.`,`High load: ${g.sig.join(', ')}. So ${al?'easy cross-training':'a rest day'} instead of ${base.title}. Fitness stays, fatigue drops; then the plan continues as normal.`))}}
   const ci=S.checkins[date];
   if(ci){const r=adjustCI(c,s,ci);if(r.s!==s&&!r.s.orig)r.s.orig=base.title;s=r.s;notes.push(...r.notes)}
+  {const h=healthAdj(c,s,base,date);if(h){s=h.s;notes.push(...h.notes)}}
   return{s,base,notes};
 }
 

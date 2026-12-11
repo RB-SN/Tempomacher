@@ -1,5 +1,14 @@
 # Versionsverlauf
 
+## 4.3.0 – Dezember 2026 · Ruhiger, flexibler, abwechslungsreicher
+
+- **Neue Übersicht («eine Frage pro Bildschirm»):** oben die Einheit von heute mit «Wie geht's dir?» und dem optionalen Morgen-Check, darunter die Woche als Leiste, dann das Rennen und die Neuigkeiten als je ein Chip. Wochenrückblick, Hinweise, Ausblick und Coach liegen gesammelt hinter «Neuigkeiten»; Zahlen und Kacheln unter «Fortschritt».
+- **Training:** zuerst diese und nächste Woche; spätere Wochen hinter «Weitere Wochen anzeigen», die Phasenübersicht eingeklappt.
+- **Wie geht's dir? Gut · Müde · Erkältet · Krank · Schmerzen.** Müde: heute locker statt intensiv. Erkältet: nur locker, höchstens 40 min, keine Intensität. Krank: Ruhe. Schmerzen: nicht laufen, schmerzfreies Alternativtraining. Die Woche wird sofort angepasst, die App fragt täglich «Noch erkältet?», bis du «Wieder gut» tippst.
+- **Wiedereinstieg nach Krankheit:** mindestens so viele lockere Tage, wie du krank warst (mindestens 2), der lange Lauf kürzer. Die erste harte Einheit kommt nach zwei Läufen ohne Beschwerden und ist ein sanfter Tempolauf statt Intervallen. Kranktage zählen in der Auswertung nicht als verpasst.
+- **Woche anpassen:** alle Tage ziehen oder zwei Tage antippen zum Tauschen, auch Ruhetage. Zwei harte Tage hintereinander werden rot markiert, «Vorschlag übernehmen» löst es mit möglichst wenig Änderungen. «Heute geht nicht» ordnet den Rest der Woche selbst: Die heutige Einheit rückt auf einen freien Tag; gibt es keinen, fällt die unwichtigste Einheit weg (nicht nachholen).
+- **Abwechslung:** Lange Läufe wechseln in der Länge (Wellen statt dreimal gleich) und in der Form: nach Gefühl, nach Zeit, mit Fahrtspiel-Einlagen, hügelig, progressiv. Neue Einheiten (Hügel 3 min, Hügel-Fahrtspiel, Fahrtspiel 4 min). Alle Einheiten-Arten folgen einer gemischten Reihenfolge ohne Wiederholung innerhalb von bis zu 6 Wochen.
+
 ## 4.2.5 – Dezember 2026
 
 - **Realistische Prognose für lange Rennen:** Ab 15 km zeigt die App neben dem Potenzial aus dem Leistungsindex eine Prognose «realistisch». Sie berücksichtigt Wochenumfang (letzte 6 Wochen), lange Läufe (letzte 10 Wochen), Decoupling der langen Läufe und Rennerfahrung auf der Distanz. Beim Halbmarathon macht das typischerweise 0–4 % aus, beim Marathon bis gut 10 %.

@@ -41,11 +41,27 @@ function mergeShots(rs){
     if(lapImg.date&&order[0].date&&lapImg.date!==order[0].date)m.warn.push({k:'dates',a:order[0].date,b:lapImg.date});
     else if(lapImg.lapKm&&sumKm&&Math.abs(lapImg.lapKm-sumKm)/sumKm>.08)m.warn.push({k:'lapsum',a:sumKm,b:lapImg.lapKm})}
   const lapsOk=!m.warn.length;void ds;
-  if(lapsOk){if(!m.iv&&lapImg.iv)m.iv=lapImg.iv;if(m.dec==null&&lapImg.dec!=null)m.dec=lapImg.dec;if(!m.splits&&lapImg.splits)m.splits=lapImg.splits}else{m.iv=order[0].iv||null;m.dec=order[0].dec??null;m.splits=order[0].splits||null}
-  m.rows=Math.max(...rs.map(r=>r.rows));m.kw=(rs.find(r=>r.kw)||{}).kw||null;
+  if(lapsOk){if(!m.iv&&lapImg.iv)m.iv=lapImg.iv;if(m.dec==null&&lapImg.dec!=null){m.dec=lapImg.dec;m.decNote=lapImg.decNote||null}if(!m.splits&&lapImg.splits)m.splits=lapImg.splits}else{m.iv=order[0].iv||null;m.dec=order[0].dec??null;m.splits=order[0].splits||null}
+  m.rows=Math.max(...rs.map(r=>r.rows));m.kw=(rs.find(r=>r.kw)||{}).kw||null;m.lapRows=null;
   // interval tables over several screenshots (e.g. Garmin filters «Warm up», «Laufen», «Erholung», «Cool Down»)
-  const LL=rs.map(r=>r.laps).filter(Boolean);if(LL.length&&!m.warn.some(w=>w.k==='dates')){const LA=lapAnalysis(LL);if(LA){m.iv=LA.iv;m.dec=null;
+  const LL=rs.map(r=>r.laps).filter(Boolean);if(LL.length&&!m.warn.some(w=>w.k==='dates')){const LA=lapAnalysis(LL);if(LA){m.iv=LA.iv;m.dec=null;m.lapRows=shotRows(LA.laps);
     if(LA.tot){if(m.km==null)m.km=LA.tot.km;if(m.mov==null||Math.abs(LA.tot.mov-m.mov)<=m.mov*.01)m.mov=LA.tot.mov;if(m.avgHr==null&&LA.tot.hr)m.avgHr=LA.tot.hr;if(m.hrMax==null&&LA.tot.hrMax)m.hrMax=LA.tot.hrMax}}}
+  // single lap table (e.g. manual laps 2 km, 5 km, 1.1 km): the longest one, in order
+  if(!m.lapRows&&!m.warn.length){const lt=rs.map(r=>(r.laps||[]).filter(l=>!l.total&&!l.grp&&l.time&&l.dist)).sort((a,b)=>b.length-a.length)[0];if(lt&&lt.length>=2)m.lapRows=shotRows(lt)}
+  // kilometre splits spread over several screenshots: the lap number gives the order (cumulative times are often misread)
+  if(!m.iv){const by={};rs.forEach(r=>{(r.laps||[]).forEach(l=>{if(l.num!=null&&!l.total&&!l.grp&&l.pace>=120&&l.pace<=1200&&!by[l.num])by[l.num]=l});(r.splits||[]).forEach(s=>{if(s.n!=null&&s.pace&&!by[s.n])by[s.n]={num:s.n,pace:s.pace,dist:s.dist,hr:s.hr,el:s.el,cum:null}})});
+    const ns=Object.keys(by).map(Number).sort((a,b)=>a-b),miss=ns.length?ns[ns.length-1]-ns[0]+1-ns.length:0;
+    if(ns.length>=6&&ns[0]<=2&&miss<=1){const L=ns.map(n=>by[n]),ds=L.map(l=>l.dist).filter(Boolean).sort((a,b)=>a-b),md=ds.length?ds[Math.floor(ds.length/2)]:1;
+      const ovG=(rs.find(r=>r.rows<=2&&r.gain!=null)||{}).gain;
+      const R=elGap(L.map(l=>{const d=l.dist&&l.dist<=md*3?l.dist:md;return{t:l.pace*d,d,hr:l.hr||null,g:l.gap||null,el:l.el}}),ovG);
+      const D0=decFrom(R,R.gainKm!=null?R.gainKm:m.gain!=null&&m.km?m.gain/m.km:null);if(D0){m.dec=D0.dec;m.decNote=D0.why;m.decCh=D0.ch||null;m.decSeg=D0.seg?[ns[D0.seg[0]],ns[D0.seg[1]]]:null}
+      if(ns[0]===1&&!miss){m.lapRows=shotRows(L.map((l,i)=>({dist:R[i].d,time:R[i].t,hr:l.hr})));const km=Math.round(R.reduce((x,r)=>x+r.d,0)*100)/100,tt=Math.round(R.reduce((x,r)=>x+r.t,0)),hw=R.filter(r=>r.hr);
+        // complete split table: its totals win unless an overview screenshot agrees closely (then that one is more precise)
+        const lc=L[L.length-1].cum,mv=lc&&Math.abs(lc-tt)<=tt*.03?Math.round(lc):tt;
+        if(!(m.km!=null&&Math.abs(m.km-km)<=km*.02))m.km=km;if(!(m.mov&&Math.abs(m.mov-mv)<=mv*.02))m.mov=mv;m.avgPace=m.mov&&m.km?Math.round(m.mov/m.km*10)/10:m.avgPace;
+        // ascent from the split elevations (minus signs are often lost, so half the sum of the absolute values: right for round courses)
+        if(m.gain==null&&L.every(l=>l.el!=null)){m.gain=Math.round(L.reduce((x,l)=>x+Math.abs(l.el),0)/2);m.gainEst=true}
+        const ov=rs.find(r=>r.rows<=2&&r.avgHr);m.avgHr=ov?ov.avgHr:hw.length?Math.round(hw.reduce((x,r)=>x+r.hr*r.t,0)/hw.reduce((x,r)=>x+r.t,0)):m.avgHr}}}
   if(m.km==null){const r=rs.find(x=>x.km!=null);if(r)m.km=r.km}
   if(!altS&&m.mov&&m.km&&(m.mov/m.km<150||m.mov/m.km>1200))m.mov=null;
   if(!m.mov&&m.avgPace&&m.km)m.mov=Math.round(m.avgPace*m.km);
@@ -79,6 +95,9 @@ function mergeState(L,R,base){
   B.checkins=B.checkins||{};Object.keys(O.checkins||{}).forEach(k=>{if(!B.checkins[k])B.checkins[k]=O.checkins[k]});
   const un=(f)=>{const a=B[f]||[],b=O[f]||[],m=new Map(a.map(x=>[x.id,x])),ob=new Map(b.map(x=>[x.id,x]));
     ob.forEach((x,id)=>{m.set(id,m.has(id)?pick(m.get(id),x):x)});return[...m.values()].filter(x=>!gone(f,x.id,a.some(y=>y.id===x.id),ob.has(x.id)))};
+  {const a=B.feel||{},b=O.feel||{};Object.keys(b).forEach(k=>{if(!a[k])a[k]=b[k]});if(Object.keys(a).length)B.feel=a}
+  if(O.health&&(!B.health||(O.health.at||0)>(B.health.at||0)))B.health=O.health;
+  {const a=B.strDone||{},b=O.strDone||{};Object.keys(b).forEach(k=>{if(!a[k]||(b[k].at||0)>(a[k].at||0))a[k]=b[k]});if(Object.keys(a).length)B.strDone=a}
   B.extra=un('extra');B.pbs=un('pbs');B.races=un('races');if(B.shoes||O.shoes)B.shoes=un('shoes');
   B.updatedAt=Date.now();return B}
 let syncBusy=false,syncAgain=false,pushT=null;
@@ -192,6 +211,7 @@ function pwCard(){
     <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-act="pwCancel">${T('Abbrechen','Cancel')}</button><button type="submit" class="btn primary" data-act="pwSave" ${f.busy?'disabled':''}>${f.busy?T('Einen Moment …','One moment …'):T('Passwort ändern','Change password')}</button></div></form>`}
 function accCard(){
   const u=accounts().users[CU]||{};
+  if(u.cloud&&!CLOUD)return`<div class="card stack" style="gap:10px"><h3>${T('Konto & Geräte','Account & devices')}</h3><div class="adj"><b>${T('Keine Verbindung zum Online-Speicher eingerichtet.','No connection to the online storage is set up.')}</b> ${T('Die Datei config.js dieser Seite enthält keine Supabase-Adresse und keinen Schlüssel (z. B. beim Hochladen eines Updates überschrieben). Deine Daten auf diesem Gerät bleiben erhalten; sobald config.js wieder ausgefüllt ist, gleicht die App automatisch ab.','The config.js file of this site has no Supabase address and key (e.g. overwritten when uploading an update). Your data on this device is kept; as soon as config.js is filled in again, the app syncs automatically.')}</div></div>`;
   if(u.cloud)return`<div class="card stack" style="gap:10px"><h3>Konto & Geräte</h3><p class="muted" style="margin:0;font-size:14.5px">Benutzername <b>${esc(u.name)}</b>. Melde dich auf Handy oder Laptop mit diesem Benutzernamen und deinem Passwort an, dann hast du überall dasselbe Profil. Die Daten werden verschlüsselt gespeichert und automatisch abgeglichen.</p>
     <div class="row" style="gap:10px;align-items:center"><button class="btn small ghost" data-act="syncNow">Jetzt synchronisieren</button><button class="btn small ghost" data-act="mergeNow">${T('Mit Konto zusammenführen','Merge with account')}</button><span class="hint">${sync==='ok'?'Synchronisiert ✓':sync==='busy'?'Synchronisiere …':sync==='auth'?'Anmeldung abgelaufen, bitte neu anmelden.':'Offline. Wird nachgeholt, sobald eine Verbindung besteht.'}</span></div></div>`;
   if(!CLOUD)return'';
@@ -245,7 +265,7 @@ function goalCard(){
   const txt=S.plan.mode==='fit'?T(`Fit werden & bleiben: Ziel-Umfang ${fi.km} km pro Woche (≈ ${fi.min} min), danach Erhalt.`,`Get & stay fit: target volume ${fi.km} km per week (≈ ${fi.min} min), then maintenance.`)
     :g?T(`${esc(g.name)} · Zieltest am ${fdate(g.date)}`,`${esc(g.name)} · goal test on ${fdate(g.date)}`)
     :m&&m.date>=t?T(`Rennen: ${esc(m.name)} am ${fdate(m.date)}`,`Race: ${esc(m.name)} on ${fdate(m.date)}`):T('Kein aktives Ziel. Der Plan hält deine Form.','No active goal. The plan keeps your form.');
-  return`<div class="card stack" style="gap:10px" id="goalCard"><div class="spread"><h3>${T('Dein Ziel','Your goal')}</h3><button class="btn small ghost" data-act="goalOpen">${T('Ändern','Change')}</button></div><p class="muted" style="margin:0;font-size:14.5px">${txt}</p>${(()=>{const r=g||(m&&m.date>=t?m:null),k=courseOf(r);return k?courseChip(r)+`<p class="hint" style="margin:0">${k.note}</p>`:''})()}</div>`;
+  return`<div class="card stack" style="gap:10px" id="goalCard"><div class="spread"><h3>${T('Dein Ziel','Your goal')}</h3><button class="btn small ghost" data-act="goalOpen">${T('Ändern','Change')}</button></div><p class="muted" style="margin:0;font-size:14.5px">${txt}</p>${(()=>{const r=g||(m&&m.date>=t?m:null),k=courseOf(r);return k?courseChip(r)+`<p class="hint" style="margin:0">${k.note}</p>`+realHint(r,k):''})()}</div>`;
 }
 
 function zoneTools(){const M=S.profile.zonesManual;
@@ -386,11 +406,11 @@ function renderTabs(){
   t.innerHTML=`<div class="in">${tabs.map(([k,l])=>`<button data-act="tab" data-v="${k}" ${ui.tab===k?'aria-current="page"':''}>${ICONS[k]}${l}</button>`).join('')}</div>`;
 }
 function render(){try{renderInner();addInfo($('#app'))}catch(e){showFatal((e&&e.stack)||e)}}
-const APP_VER='3.4.0';
+const APP_VER='4.3.0';
 const footer=()=>`<footer class="copy">© ${new Date().getFullYear()} Ramon Betschart. Alle Rechte vorbehalten.<br><span style="opacity:.7">Version ${APP_VER}</span></footer>`;
 function renderInner(){
   if(S)migrate();
-  const app=$('#app');renderHdr();
+  const app=$('#app');renderHdr();document.body.dataset.tab=CU||(S&&S.demo)?(ui.tab||'home'):'auth';
   if(!CU&&!(S&&S.demo)){if(!ui.auth)ui.auth={mode:Object.keys(accounts().users).length?'login':'create',name:'',pw:'',pw2:'',keep:false,err:''};app.innerHTML=renderLogin()+footer();renderTabs();renderSheet();return}
   if(!S){if(!ui.ob)ui.ob=freshOb();app.innerHTML=renderOnboarding()+footer()}
   else{app.classList.toggle('enter',lastView!==ui.tab);lastView=ui.tab;app.innerHTML=({home:renderHome,train:renderTrain,form:renderForm,races:renderRaces,me:renderMe}[ui.tab]||renderHome)()+footer()}

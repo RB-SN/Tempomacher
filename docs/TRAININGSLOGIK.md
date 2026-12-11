@@ -169,7 +169,7 @@ Jede Qualitätseinheit wird aus einer Bibliothek von Formen mit gleicher Wirkung
 | Art | Formen |
 |---|---|
 | Fahrtspiel | 1 min / 1 min, 2 min / 1 min, Pyramide 1-2-3-2-1 min, 30/30, Mona-Fartlek (90-60-30-15 s), Leiter 3-2-1 min |
-| Hügel | 60 s, 30 s steil, 2 min lang, Pyramide 30-60-90-60-30 s |
+| Hügel | 60 s, 30 s steil («Kurze Bergintervalle»), 2 min lang, Pyramide 30-60-90-60-30 s |
 | Tempolauf | am Stück, 2 × oder 3 × mit kurzer Trabpause, progressiv |
 | Schwelle | 1000 m, 1.6 km, 2 km, 3 km, Pyramide, 6 min (Trabpause 60 s bis 2 min) |
 | VO₂max | 800 m, 1000 m (400 m Trab), 1200 m, 3 min (2 min Trab), Pyramide 400–1200 m, 2–3 × 5 × 400 m |
@@ -177,6 +177,18 @@ Jede Qualitätseinheit wird aus einer Bibliothek von Formen mit gleicher Wirkung
 | Marathontempo | am Stück, 2 × mit 1 km locker, Wechsel 2 km / 1 km, progressiv |
 
 Jede Einheit nennt Pace (oder Gefühl), Trabpause und den Pulsbereich der Belastungen. Bei kurzen Intervallen gilt er gegen Ende der Wiederholung, weil der Puls nachhinkt. Renntempo hat überall denselben Bereich (Marathon 78–88 %, Halbmarathon 84–91 % der HFmax), auch in der Testauswertung und im Renntag-Plan. Schwellenarbeit pro Einheit höchstens rund 8 km (Daniels: etwa 10 % des Wochenumfangs).
+
+### Abwechslung
+
+Jede Einheiten-Art (Fahrtspiel, Hügel, Tempolauf, Schwellenintervalle, Intervalle, Wiederholungen, Renntempo) hat mehrere Varianten. Die Reihenfolge ist gemischt und wiederholt dieselbe Variante frühestens nach so vielen Wochen, wie es Varianten gibt (bis 6). Sie bleibt gleich, wenn der Plan neu berechnet wird. Lange Läufe schwanken in der Länge in einer Welle (×1.00 · 1.10 · 0.88 · 1.14 · 0.94 · 1.06, nie über die Obergrenze) und wechseln in Fitness- und Basisphasen die Form: nach Gefühl, nach Zeit, mit Fahrtspiel-Einlagen (alle 10 min 1 min zügig), hügelig, progressiv bis ans obere Ende des Grundlagentempos.
+
+### Krankheit und Wiedereinstieg
+
+Erkältet (nur über dem Hals, kein Fieber): lockere Läufe bis 40 min, keine Intensität. Krank: Ruhe. Schmerzen: nicht laufen, schmerzfreies Alternativtraining. Danach mindestens so viele lockere Tage, wie die Krankheit dauerte (mindestens 2; langer Lauf 70 %). Die erste harte Einheit folgt nach zwei Läufen ohne Beschwerden und ist ein kurzer Tempolauf. Kranktage zählen in der Auswertung nicht als verpasst. Müde: an diesem Tag locker statt intensiv.
+
+### Steigerungen und Bergsprints
+
+Nach lockeren Läufen (nicht in Erholungs- und Tapering-Wochen) bis zu zweimal pro Woche **Steigerungen**: 6–8 × 20 s flach, bis etwa 95 % steigern, 60 s gehen. Eine davon wird ab etwas Lauferfahrung zu **Bergsprints**: 6–8 (Basisphase) bzw. 8–10 × 8–10 s maximal einen steilen Hügel hoch (6–10 %), 2 min Gehpause. Gibt es pro Woche nur einen Platz, wechseln Steigerungen und Bergsprints wöchentlich ab. Die Sprints sind zu kurz, um viel Laktat zu bilden: Sie trainieren Kraft, Abdruck und Nervensystem und vergrössern die Tempo-Reserve, ohne die Erholung zu belasten.
 
 ### Verteilung der harten Einheiten
 
@@ -268,6 +280,30 @@ Unterstützte Formate sind FIT, GPX, TCX und ZIP aus Garmin Connect. Die Interva
 
 Gelten die Abschnitte als Intervalle, zählen nur die Belastungsphasen. Beim Puls werden die ersten bis zu 30 s jeder Wiederholung ausgelassen, weil der Puls verzögert ansteigt.
 
+### Ein Lauf, mehrere Abschnitte
+
+Jeder Lauf hat ein **Gesamt** (Distanz, Dauer, Ø Puls mit Ein- und Auslaufen) und optional einen **Kernteil**. Das Gesamt zählt für Umfang, Belastung, Fitness und Schuhkilometer; der Kernteil dort, wo es um Leistung geht.
+
+- **Erkennung:** Bekannte Distanz (Rennen, geplanter Test, Endbeschleunigung): zuerst Runden der Uhr, die zusammen die Distanz ergeben (±3 %), sonst der schnellste zusammenhängende Abschnitt dieser Länge in der Datei (die Zeit wird auf die offizielle Distanz umgerechnet, weil GPS meist etwas mehr misst). Endbeschleunigung: die letzten km vor dem Ende der Bewegung. 30-Minuten-Test: die weitesten 30 Minuten. Ohne bekannte Distanz: der längste klar schnellere Abschnitt (zwei Tempo-Gruppen, mindestens 10 % Unterschied, Lücken bis 30 s überbrückt, mindestens 4 Minuten); beim Test auf 0.5 km gerundet, wenn er höchstens 3 % daneben liegt. Aus Kilometer-Splits (Screenshots) dasselbe auf ganzen Kilometern.
+- **Testbewertung:** Note aus Einteilung (2. Hälfte mehr als 5 % langsamer: −1, 2.5–5 %: −0.5, gleichmässig oder negativ: +1), Puls (unter der typischen Rennpuls-Spanne der Distanz minus 3 Prozentpunkte: −1), Anstrengung (unter 7/10: −0.5) und Veränderung des Leistungsindex (+0.3 oder mehr: +1.5). Aus Screenshots wird der Testabschnitt auch aus Runden-Tabellen gefunden (Runden, die zusammen die Distanz ergeben, ±3 %).
+- **Test und Rennen:** Der Kernteil setzt Referenz, Bestzeit und damit Leistungsindex und Prognose. Ein Rennen mit Kernteil wird zum Rennresultat (inkl. Zeit der 1. Hälfte), wenn noch keines eingetragen ist.
+- **Endbeschleunigung, Marathontempo-Teil, progressiver Dauerlauf:** Bewertung am Zieltempo: getroffen bei −2.5 % bis +3 %; beim progressiven Dauerlauf zählt nur «nicht schneller als vorgesehen» (−3 %). Pace, Puls, Effizienz und Decoupling werden auf dem lockeren Teil davor gerechnet (Decoupling ab 45 Minuten).
+- **Lauf-Geh:** Zwei Tempo-Gruppen, die langsamere unter 2 m/s; mindestens 3 Gehpausen von je 20 s und zusammen mindestens 6 % der Laufzeit. Pace, Puls und Effizienz gelten für die Laufabschnitte; Decoupling wird nicht bewertet.
+- **Mehrere Dateien:** Werden zu einem Lauf zusammengefügt (Distanzen aneinandergehängt, die Lücke zwischen den Dateien zählt nicht). Dateien, die mehr als 6 Stunden auseinanderliegen, werden nicht verbunden.
+
+### Realistische Prognose (ab 15 km)
+
+Die Daniels-Umrechnung gilt nur, wenn man für die Zieldistanz gleich gut trainiert ist wie für die gemessene Distanz. Darum kommt ab 15 km ein Zuschlag in % der Zeit dazu (zwischen 10 und 21.1 km eingeblendet, beim Marathon voll):
+
+| Faktor | Halbmarathon | Marathon |
+|---|---|---|
+| Wochenumfang (Ø letzte 6 Wochen; am Renntag die 6 Wochen vor dem Tapering) unter dem Richtwert | bis 3 % (Richtwert 50 km) | bis 7 % (Richtwert 70 km) |
+| Weniger als 3 lange Läufe in 10 Wochen (ab 16 bzw. 28 km; ab 85 % zählt halb) | bis 2 % | bis 4 % |
+| Decoupling der langen Läufe (Median) über 5 % / über 8 % | 0.5 / 1 % | 1 / 2 % |
+| Noch kein Rennen über mindestens 90 % der Distanz | 0.5 % | 1.5 % |
+
+«Am Renntag» rechnet die geplanten Einheiten bis zum Rennen mit ein (mehr als 8 Wochen vorher zählt das Decoupling halb). Der Zielkurs misst an diesem Wert. Trainingstempi bleiben beim Leistungsindex.
+
 ## 10. Formwerte
 
 - **Effizienz-Index** = Geschwindigkeit (km/h) ÷ genutzte Herzfrequenzreserve, also (HF − Ruhepuls) ÷ (HFmax − Ruhepuls). Es gibt drei getrennte Werte, die nur untereinander verglichen werden:
@@ -276,7 +312,7 @@ Gelten die Abschnitte als Intervalle, zählen nur die Belastungsphasen. Beim Pul
   - **Marathontempo-Effizienz:** Marathontempo-Lauf und Renntempo-Test, nur Block bzw. Testabschnitt.
   - Keine Effizienz bei VO₂max-Intervallen, Renntempo-Intervallen, Fahrtspiel, Bergintervallen und Wettkämpfen: Bei kurzen, harten Wiederholungen hinkt der Puls hinterher. Bewertet werden Tempo, Gleichmässigkeit und Anstrengung.
   - Ein Mittel über den ganzen Tempolauf (mit Ein- und Auslaufen) wird nie verwendet: Es hängt vor allem davon ab, wie lange ein- und ausgelaufen wurde.
-- **Decoupling** (Long Runs über 15 km): Verhältnis Tempo/Puls in der 1. gegen die 2. Hälfte, nach 10 Minuten Einlaufen. Unter 5 % gilt als gute aerobe Grundlage.
+- **Decoupling** (gleichmässige Läufe ab 45 Minuten, im Feedback bei langen Läufen ab 10 km): Verhältnis Tempo/Puls in der 1. gegen die 2. Hälfte, nach 10 Minuten Einlaufen. Unter 5 % gilt als gute aerobe Grundlage. Steigungsbereinigt mit der steigungsangepassten Pace (Garmin SAP, Strava GAP) bzw. aus den Höhendaten der Datei (Kostenfaktor pro Steigung wie beim Streckenprofil). Ohne diese Angaben und bei mehr als 12 Hm/km: nicht bewertet. Ist die 2. Hälfte mehr als 4 % schneller (Steigerungslauf, Endbeschleunigung), wird der längste gleichmässige Teil bewertet (mind. 30 Minuten, jede Runde innerhalb ±3 % ihres Medians, bei 1-Minuten-Stücken ±6 %; erste Runde wegen Pulsverzögerung weggelassen); gibt es keinen, bleibt das Decoupling leer.
 - **Trainingsbelastung:** Dauer × Anstrengung (Session-RPE nach Foster), verglichen mit dem Schnitt der 4 Wochen davor. Ein Verhältnis von 0.8–1.3 gilt als sicher.
 - **Wochenumfang:** Ziegelmauer der letzten 4 Wochen.
 
@@ -284,7 +320,7 @@ Gelten die Abschnitte als Intervalle, zählen nur die Belastungsphasen. Beim Pul
 
 - Die Logik ersetzt keinen Trainer und keine medizinische Abklärung.
 - Ohne Pulsdaten fehlen Effizienz und Decoupling.
-- Höhenmeter werden beim Decoupling nicht herausgerechnet; hügelige Long Runs können den Wert verfälschen.
+- Höhenmeter: Ohne steigungsangepasste Pace aus Screenshots können Steigungen nur grob (über die Gesamt-Höhenmeter) berücksichtigt werden; sehr hügelige Läufe werden dann nicht bewertet.
 
 
 ## Trainingsfeedback und Note
@@ -354,7 +390,7 @@ Von dir angepasste Werte ersetzen pro Zone die berechneten Puls- bzw. Pacebereic
 
 ## Kraft & Mobilität
 
-Zweimal pro Woche (nicht in Tapering-, Erholungs- und Rennwochen) bekommt ein lockerer Lauf einen Zusatzblock von 15–20 Minuten mit zwei abwechselnden Übungsfolgen (Kniebeugen, Ausfallschritte, einbeiniges Wadenheben, Seitstütz bzw. einbeiniges Kreuzheben, Beckenheben, Step-ups, Unterarmstütz, Mobilisation). Krafttraining senkt das Verletzungsrisiko im Sport deutlich (Lauersen et al. 2014) und verbessert die Laufökonomie.
+Zweimal pro Woche (nicht in Tapering-, Erholungs- und Rennwochen) bekommt ein lockerer Lauf einen Zusatzblock von 15–20 Minuten mit zwei abwechselnden Übungsfolgen (Kniebeugen, Ausfallschritte, einbeiniges Wadenheben, Seitstütz bzw. einbeiniges Kreuzheben, Beckenheben, Step-ups, Unterarmstütz, Mobilisation). Krafttraining senkt das Verletzungsrisiko im Sport deutlich (Lauersen et al. 2014) und verbessert die Laufökonomie. Der Block lässt sich abhaken («Kraft erledigt?»); erledigte Krafteinheiten werden synchronisiert und in den Meilensteinen gezählt.
 
 ## Hitze
 

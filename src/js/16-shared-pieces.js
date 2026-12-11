@@ -54,11 +54,11 @@ function sessCard(date,s,label){
   return`<div class="sess"><div class="sess-top" style="${zc}">${s.type!=='rest'?trailSVG(5,5,'rgba(255,255,255,.13)','none').replace('class="trail"','class="sessprints"'):''}${s.type==='alt'||s.type==='race'?`<span class="sess-tag">${s.type==='alt'?'Alternativ':'Wettkampf'}</span>`:''}<div class="sess-k"><div class="label" style="color:var(--band-muted)">${label} · ${fdate(date)}</div>
     <div class="sess-km">${big}<small>${unit}</small></div><div class="sess-t">${esc(s.title)}</div></div></div>
     <div class="sess-b">${s.tag?`<div class="tagline" style="margin:0 0 8px">${esc(s.tag)}</div>`:''}${sessionChips(s)}${whyToday(date,s)}
-    <ul class="struct">${s.structure.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${capHint(s)?`<p class="caphint">${capHint(s)}</p>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}${addonHTML(s)}</div></div>`;
+    <ul class="struct">${s.structure.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${capHint(s)?`<p class="caphint">${capHint(s)}</p>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}${addonHTML(s,date)}</div></div>`;
 }
 function weekLane(mon,title){
   const t=today();
-  return`<div><div class="lane-l">${title}</div><div class="lane">${[...Array(7)].map((_,i)=>{const d=addD(mon,i),s=d===t&&!S.logs[d]?effective(d).s:planSession(d),l=S.logs[d];
+  return`<div><div class="lane-l">${title}</div><div class="lane">${[...Array(7)].map((_,i)=>{const d=addD(mon,i),s=d>=t&&!S.logs[d]?effective(d).s:planSession(d),l=S.logs[d];
     const isRace=s&&s.type==='race',zc=s&&s.type!=='rest'?`--zc:var(--${s.type==='race'?'hot':s.type==='alt'?'z1':s.zone.toLowerCase()})`:'';
     const xs=(S.extra||[]).filter(x=>x.date===d&&x.done),xkm=xs.reduce((a,x)=>a+logKm(x),0);
     const kk=l&&l.done||xs.length?'<span class="ok">✓</span>':l?'–':isRace?'⚑':s&&s.type==='alt'?'alt':s&&s.type!=='rest'?fk(s.km):'';
@@ -67,10 +67,10 @@ function weekLane(mon,title){
       <span class="dn">${DOWS[i]}</span><span class="dd">${pd(d).getDate()}</span><span class="kk">${kk}</span></button>`}).join('')}</div></div>`;
 }
 function dayRow(d,s){
-  const l=S.logs[d],t=today();
+  const l=S.logs[d],t=today();if(d>=t&&!l){const e=effective(d);if(e.s&&e.s.adjusted)s=e.s}
   const z=s.type==='rest'?'':`<span class="zbar" style="background:var(--${s.type==='race'?'hot':s.type==='alt'?'z1':s.zone.toLowerCase()})"></span>`;
   return`<button class="li ${d===t?'isToday':''}${s.optional&&!l?' optl':''}" data-act="openDay" data-d="${d}"><span class="dt">${DOWS[dow(d)]}<b>${pd(d).getDate()}</b></span>
-    <span class="t">${z}${esc(s.title)}<small>${s.tag?esc(s.tag)+' · ':''}${s.type==='rest'?'':s.type==='alt'?'Alternativ, freiwillig':ZONES[s.zone].n}${l?(l.done?' · erledigt ✓':' · nicht durchgeführt'):''}</small></span>
+    <span class="t">${z}${esc(s.title)}${s.adjusted&&!l?`<span class="pill n" style="margin-left:6px">${T('angepasst','adjusted')}</span>`:''}<small>${s.tag?esc(s.tag)+' · ':''}${s.type==='rest'?'':s.type==='alt'?'Alternativ, freiwillig':ZONES[s.zone].n}${l?(l.done?' · erledigt ✓':' · nicht durchgeführt'):''}</small></span>
     <span class="k">${s.type==='rest'?'':s.type==='alt'?(s.dur||45)+"'":fk(s.km)+' km'}</span></button>`;
 }
 function rwBanner(){const n=S.adapt.rwNote;if(!n||n.seen)return'';return`<div class="banner up"><div class="spread"><div class="verdict">Lauf-Geh-Training</div><button class="link" data-act="dismissRw">OK</button></div><p style="margin:6px 0 0;font-size:14.5px">${esc(n.text)}</p></div>`}
@@ -92,7 +92,7 @@ function logCard(d,l,extraId){
   const col=a.tone==='up'?'var(--good)':a.tone==='down'?'var(--warn)':'var(--blue)';
   return`<div class="card stack" style="gap:10px;border-left:6px solid ${col}"><div class="spread"><div class="verdict">${a.verdict}</div><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="trash pen" data-act="editEntry" data-v="${key}" aria-label="Training bearbeiten" title="Bearbeiten">${PEN}</button>${trashBtn(key)}</span></div>
     ${trashConfirm(key)}
-    <div class="chips">${isAlt(l)?(()=>{const e=altEq(l);return`<span class="pill">${esc(altTitle(l))}</span>${l.dur?`<span class="pill n">⏱ ${fmtTime(l.dur*60)}</span>`:''}${altMetrics(l).map(m=>`<span class="pill n">${esc(m)}</span>`).join('')}${l.hr?`<span class="pill n">♥ ${l.hr}</span>`:''}<span class="pill n" style="background:var(--soft);color:var(--blue)">≈ ${e.eqMin} min ${T('Lauf','run')} · ${fk(e.eqKm)} km</span>`})():''}${l.type?`<span class="pill">${RTL[l.type]}</span>`:''}${l.km?`<span class="pill n">${fk(l.km)} km</span>`:''}${logSec(l)?`<span class="pill n">⏱ ${fmtTime(logSec(l))}</span>`:''}${logWork(l)?`<span class="pill n">Belastung ${fmtTime(logWork(l))}</span>`:''}${l.reps?`<span class="pill n">${l.reps} Belastungen</span>`:''}${l.dec!=null?`<span class="pill n">Decoupling ${fk(l.dec)} %</span>`:''}${l.src&&l.src!=='manual'?`<span class="pill">${l.src.toUpperCase()}</span>`:''}${l.pace?`<span class="pill n">${l.interval?'Belastung ':''}${pace(l.pace)}</span>`:''}${l.hr?`<span class="pill n">♥ ${l.hr}</span>`:''}${l.elev!=null&&!l.interval?`<span class="pill n">↗ ${ELEV[l.elev].l} hm</span>`:''}<span class="pill n">RPE ${l.rpe}/10</span></div>
+    <div class="chips">${isAlt(l)?(()=>{const e=altEq(l);return`<span class="pill">${esc(altTitle(l))}</span>${l.dur?`<span class="pill n">⏱ ${fmtTime(l.dur*60)}</span>`:''}${altMetrics(l).map(m=>`<span class="pill n">${esc(m)}</span>`).join('')}${l.hr?`<span class="pill n">♥ ${l.hr}</span>`:''}<span class="pill n" style="background:var(--soft);color:var(--blue)">≈ ${e.eqMin} min ${T('Lauf','run')} · ${fk(e.eqKm)} km</span>`})():''}${l.type?`<span class="pill">${RTL[l.type]}</span>`:''}${l.km?`<span class="pill n">${fk(l.km)} km</span>`:''}${logSec(l)?`<span class="pill n">⏱ ${fmtTime(logSec(l))}</span>`:''}${logWork(l)?`<span class="pill n">Belastung ${fmtTime(logWork(l))}</span>`:''}${l.reps?`<span class="pill n">${l.reps} Belastungen</span>`:''}${partsPills(l)}${l.dec!=null?`<span class="pill n">Decoupling ${fk(l.dec)} %</span>`:''}${l.src&&l.src!=='manual'?`<span class="pill">${l.src.toUpperCase()}</span>`:''}${l.pace?`<span class="pill n">${l.interval?'Belastung ':''}${pace(l.pace)}</span>`:''}${l.hr?`<span class="pill n">♥ ${l.hr}</span>`:''}${l.elev!=null&&!l.interval?`<span class="pill n">↗ ${ELEV[l.elev].l} hm</span>`:''}<span class="pill n">RPE ${l.rpe}/10</span></div>
     ${(()=>{const fb=fbFull(l,extraId?l.date:d);return fb?fbHTML(fb)+`<details class="help"><summary>${T('Weitere Hinweise','More notes')}</summary><ul class="notes" style="margin:8px 0 0">${a.msgs.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details>`:`<ul class="notes" style="margin:0">${a.msgs.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`})()}${l.s.type==='race'&&l.pace&&!extraId?`<button class="btn small blue" style="align-self:flex-start" data-act="pbFromRace" data-d="${d}">Als Bestleistung speichern</button>`:''}</div>`;
 }
 

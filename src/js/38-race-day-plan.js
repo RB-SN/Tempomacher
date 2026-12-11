@@ -3,7 +3,7 @@
    chased from the start. Fuelling (Jeukendrup 2014; ACSM/IOC consensus): under ~75 min nothing needed; half marathon 30–60 g
    carbohydrate per hour, marathon 60–90 g/h (start at 60 if not trained), 400–800 ml fluid per hour. Carbohydrate loading for
    races over 90 min: 8–10 g/kg body weight per day for the last 36–48 h; breakfast 2–4 h before with 1–4 g/kg. */
-function raceDay(r){const c=ctxFor(S),d=r.dist,pred=showPred(d)?Math.round(predict(c.vd,d)):null,tests=lastTests(r),te=tests.length?tests[tests.length-1].e:null;
+function raceDay(r){const c=ctxFor(S),d=r.dist,pred=showPred(d)?Math.round(predReal(d).now):null,tests=lastTests(r),te=tests.length?tests[tests.length-1].e:null;
   const wl=Math.max(0,daysBetween(today(),r.date)/7),G=r.goal&&pred?goalReal(pred,r.goal,wl):null;
   let tgt=r.goal||pred,src='goal';
   if(G&&(G.st==='far'||G.st==='off')){tgt=Math.max(r.goal,G.best);src='form'}
@@ -76,7 +76,7 @@ function saveLf(f){const t=today(),err=m=>({err:m});
     const hr=checkHr(f.hr);if(Number.isNaN(hr))return err('Herzfrequenz zwischen 60 und 230 eingeben.');
     const hrMx=checkHr(f.hrMax);if(Number.isNaN(hrMx)||(hrMx&&hr&&hrMx<hr))return err(T('Max. Puls zwischen 60 und 230 und nicht tiefer als der Ø Puls.','Max heart rate between 60 and 230 and not below the average.'));
     let x;
-    if(f.kind==='alt'||(!toExtra&&pl&&pl.type==='alt')){
+    if(f.kind==='alt'||(!toExtra&&pl&&pl.type==='alt'&&!f.runOnAlt)){
       const dur=altDurMin(f.dur);
       if(!f.sport)return err(T('Bitte die Sportart wählen.','Please choose the sport.'));
       if(!dur||dur<5||dur>900)return err(T('Bitte die Dauer eingeben (Minuten oder h:mm).','Please enter the duration (minutes or h:mm).'));
@@ -99,12 +99,14 @@ function saveLf(f){const t=today(),err=m=>({err:m});
     else{
       if(!f.type)return err('Bitte die Art des Laufs wählen.');
       if(f.type==='mptest'&&!f.pace)return err(T('Bitte die Ø Pace des Testabschnitts eingeben (ohne Ein- und Auslaufen).','Please enter the average pace of the test section (without warm-up and cool-down).'));
-      if(f.type==='test'&&(f.km===''||(!f.pace&&!f.sec)))return err('Für den Testlauf bitte die Distanz und die Zeit oder Pace des Testabschnitts eingeben (ohne Ein- und Auslaufen).');
+      if(!f.spec)f.spec=coreSpec(f.type,toExtra?null:pl,f.date);const CF=coreFromForm(f);if(CF.err)return err(CF.err);
+      if(f.type==='test'&&!CF.core)return err(T('Für den Testlauf bitte Distanz und Zeit des Testabschnitts eingeben (ohne Ein- und Auslaufen).','For the test run please enter distance and time of the test section (without warm-up and cool-down).'));
       const iv=IVT.has(f.type);let km=f.km===''&&pl?pl.km:pnum(f.km);
+      if(f.km===''&&!pl&&CF.core)km=CF.core.km;if(CF.core&&km<CF.core.km)km=CF.core.km;
       if(!(km>=.5&&km<=150))return err('Bitte die Distanz in km eingeben.');
       const p=parsePace(f.pace);if(Number.isNaN(p)||(p!==null&&(p<120||p>1200)))return err('Pace bitte als min:sek eingeben, z. B. 5:20.');
       let dec=null,hh=null;
-      if(f.type==='long'&&f.imp&&f.imp.dec!=null&&km>15)dec=f.imp.dec;
+      if(f.type==='long'&&f.imp&&f.imp.dec!=null&&km>=10)dec=f.imp.dec;
       else if((f.type==='long'&&km>15||f.type==='mptest')&&f.keepDec!=null&&!(f.h1p||f.h2p))dec=f.keepDec;
       else if((f.type==='long'||f.type==='mptest')&&(f.h1p||f.h2p||f.h1h||f.h2h)){const a1=parsePace(f.h1p),a2=parsePace(f.h2p),b1=+f.h1h,b2=+f.h2h;
         if(!a1||!a2||Number.isNaN(a1)||Number.isNaN(a2)||!(b1>=60&&b1<=230)||!(b2>=60&&b2<=230))return err('Für das Decoupling bitte Pace und Puls beider Hälften eingeben, oder die Felder leer lassen.');
@@ -116,9 +118,11 @@ function saveLf(f){const t=today(),err=m=>({err:m});
       let pp=p;if(pp==null&&!iv&&!bk&&sec&&km)pp=Math.round(sec/km);
       const gz=iv||f.gain===''||f.gain==null?null:pnum(f.gain);if(gz!=null&&(Number.isNaN(gz)||gz<0||gz>6000))return err(T('Höhenmeter bitte als Zahl zwischen 0 und 6000 eingeben, oder das Feld leer lassen.','Please enter climbing as a number between 0 and 6000, or leave the field empty.'));
       const elv=iv?null:gz!=null?elevIdx(gz):f.elev;
-      x={s:toExtra?{type:'free',title:RTL[f.type],km,zone:'Z2'}:JSON.parse(JSON.stringify(pl)),done:true,type:f.type,km,interval:iv,pace:pp,sec:sec||null,wsec:wsec||null,hr,hrMax:hrMx||null,shoe:f.shoe!=null?f.shoe:shoeDef(),elev:elv,gain:gz!=null?Math.round(gz):null,rpe:+f.rpe,
+      x={s:toExtra?{type:'free',title:RTL[f.type],km,zone:'Z2'}:pl.type==='alt'?runSub(f.date,km):JSON.parse(JSON.stringify(pl)),done:true,type:f.type,km,interval:iv,pace:pp,sec:sec||null,wsec:wsec||null,hr,hrMax:hrMx||null,shoe:f.shoe!=null?f.shoe:shoeDef(),elev:elv,gain:gz!=null?Math.round(gz):null,rpe:+f.rpe,
         reps:iv?reps:null,dec,h:hh,src:f.imp?f.imp.src:'manual',at:Date.now()};if(bk)x.blk=true;
       if(f.imp){x.dur=Math.round((sec||f.imp.mov||0)/60)||null;x.impSum=JSON.parse(JSON.stringify(f.imp))}
+      if(CF.core){x.core=CF.core;if(f.type==='test'||f.type==='race')x.pace=Math.round(CF.core.sec/CF.core.km)}
+      if(f.rw)x.rw=f.rw;if(f.easy&&(f.rw||CF.core&&['fin','mp','prog'].includes(CF.core.kind)))x.easy=f.easy;if(f.imp&&f.imp.files>1)x.files=f.imp.files;
     }
     let keepId=null;
     if(f.editKey){if(f.editKey.startsWith('d:'))delete S.logs[f.editKey.slice(2)];else{keepId=f.editKey.slice(2);const old=S.extra.find(e=>e.id===keepId);if(old&&old.replaces&&S.logs[old.replaces]&&S.logs[old.replaces].reason==='alt')delete S.logs[old.replaces];S.extra=S.extra.filter(e=>e.id!==keepId)}}
@@ -126,9 +130,10 @@ function saveLf(f){const t=today(),err=m=>({err:m});
     if(x.replaces&&pl)S.logs[x.replaces]={s:JSON.parse(JSON.stringify(pl)),done:false,reason:'alt',altId:x.id,at:Date.now()};
     if(x.type==='test'&&+f.lthr>=120&&+f.lthr<=210){S.profile.lthr={hr:Math.round(+f.lthr),date:f.date}}
     if(x.type==='test'&&x.done&&x.km>=1&&(x.sec||x.pace)&&!S.profile.lab&&(!S.profile.ref||S.profile.ref.src==='test'||!S.profile.ref.date||daysBetween(S.profile.ref.date,f.date)>56)){
-      const sec=x.sec||Math.round(x.pace*x.km);S.profile.ref={dist:x.km,sec,src:'test',date:f.date};S.adapt.vdotAdj=0;
-      S.pbs=(S.pbs||[]).filter(b=>b.id!=='test-'+f.date);S.pbs.push({id:'test-'+f.date,dist:x.km,sec,date:f.date,name:'Testlauf'});
-      x.refSet=true;setPrep(false);regenerate()}
+      const C=x.core||{km:x.km,sec:x.sec||Math.round(x.pace*x.km)},sec=C.sec;x.vd0=Math.round(vdotOf(S)*10)/10;S.profile.ref={dist:C.km,sec,src:'test',date:f.date};S.adapt.vdotAdj=0;
+      S.pbs=(S.pbs||[]).filter(b=>b.id!=='test-'+f.date);S.pbs.push({id:'test-'+f.date,dist:C.km,sec,date:f.date,name:T('Testlauf','Test run')});
+      x.refSet=true;setPrep(false);regenerate();x.vd1=Math.round(vdotOf(S)*10)/10}
+    if(x.type==='race'&&x.done&&x.core)raceFromCore(x,f.date);
     return{x,toExtra,f}}
 function renderSheet(){
   const sh=$('#sheet'),sc=$('#scrim');
@@ -149,6 +154,8 @@ function renderSheet(){
     :!log&&s&&s.type!=='rest'&&date>t&&date<=addD(t,13)?`<div class="row" style="margin-top:14px;justify-content:space-between;align-items:center"><button class="link" data-act="moveAsk" data-d="${date}">${T('Verschieben','Move')}</button><button class="btn ghost" data-act="closeSheet">${T('Schliessen','Close')}</button></div>`
     :`<div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn ghost" data-act="closeSheet">${T('Schliessen','Close')}</button></div>`}`;
   }
+  if(kind==='week')h=weekEditHTML();
+  if(kind==='news')h=newsHTML();
   if(kind==='move'){const a=date,x=planSession(a),opts=moveTargets(a);
     h=`<div class="label">${fdate(a)} · ${esc(x?x.title:'')}</div><h2 class="d" style="font-size:26px;margin:4px 0 6px">${T('Verschieben auf …','Move to …')}</h2>
     <p class="hint" style="margin:0 0 12px">${T('Liegt an dem Tag schon eine Einheit, werden die beiden getauscht. Zwei harte Tage hintereinander (Intervalle, Schwelle, langer Lauf) sind gesperrt, damit du dich erholen kannst.','If there is already a session on that day, the two are swapped. Two hard days in a row (intervals, threshold, long run) are blocked so you can recover.')}</p>
@@ -227,7 +234,7 @@ function renderSheet(){
 // appearance: automatic (follows the phone), always light or always dark; stored per device, applied before the first paint by the loader
 function themeGet(){const v=lsGet('tempomacher.theme');return v==='dark'||v==='light'?v:'auto'}
 function themeSet(v){lsSet('tempomacher.theme',v==='auto'?null:v);const r=document.documentElement;if(v==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',v);
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{if(v==='auto'){m.content=m.getAttribute('data-c')||m.content}else{if(!m.getAttribute('data-c'))m.setAttribute('data-c',m.content);m.content=v==='dark'?'#0B1212':'#0E4F54'}})}
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{if(v==='auto'){m.content=m.getAttribute('data-c')||m.content}else{if(!m.getAttribute('data-c'))m.setAttribute('data-c',m.content);m.content=v==='dark'?'#0F1113':'#F4F2EE'}})}
 function toast(m){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=m;e.className='show';clearTimeout(toast.t);toast.t=setTimeout(()=>{e.className=''},2600)}
 const HOWI={shot:'<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>',
   file:'<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>',
@@ -341,20 +348,21 @@ ui.auth={mode:Object.keys(a.users).length?'login':'create',name:'',pw:'',pw2:'',
     l.gain=Math.round(g);l.elev=elevIdx(g);ui.gfOpen=true;save();render();toast(T(`Gespeichert: ${Math.round(g)} hm`,`Saved: ${Math.round(g)} m`))},
   gfAll(){ui.gfAll=true;ui.gfOpen=true;render()},
   theme(el){themeSet(el.dataset.v);render()},
-  raceResOpen(el){const r=S.races.find(x=>x.id===el.dataset.v);if(!r)return;const R=r.res||{},lg=S.logs[r.date],sec=R.sec||(lg&&lg.done&&(lg.sec||(lg.pace?Math.round(lg.pace*logKm(lg)):null)))||null;
-    ui.rr={id:r.id,h:sec?Math.floor(sec/3600)||'':'',m:sec?Math.floor(sec%3600/60):'',s:sec?sec%60:'',hr:R.hr||(lg&&lg.hr)||'',h1:R.h1?fmtTime(R.h1):'',gain:R.gain!=null?R.gain:'',cond:[...(R.cond||[])],rpe:R.rpe||(lg&&lg.rpe)||null};ui.rrErr='';ui.sheet={kind:'raceRes'};renderSheet()},
+  raceResOpen(el){const r=S.races.find(x=>x.id===el.dataset.v);if(!r)return;const R=r.res||{},lg=raceLog(r),sec=R.sec||(lg&&lg.done&&(lg.core&&lg.core.sec||lg.sec||(lg.pace?Math.round(lg.pace*logKm(lg)):null)))||null;
+    ui.rr={id:r.id,h:sec?Math.floor(sec/3600)||'':'',m:sec?Math.floor(sec%3600/60):'',s:sec?sec%60:'',hr:R.hr||(lg&&(lg.core&&lg.core.hr||lg.hr))||'',h1:R.h1?fmtTime(R.h1):lg&&lg.core&&lg.core.h1?fmtTime(lg.core.h1):'',gain:R.gain!=null?R.gain:'',cond:[...(R.cond||[])],rpe:R.rpe||(lg&&lg.rpe)||null};ui.rrErr='';ui.sheet={kind:'raceRes'};renderSheet()},
   rrCond(el){const c=ui.rr.cond,k=el.dataset.v;ui.rr.cond=c.includes(k)?c.filter(x=>x!==k):[...c,k];renderSheet()},
   raceResSave(){const f=ui.rr,r=S.races.find(x=>x.id===f.id);if(!r)return;const err=m=>{ui.rrErr=m;renderSheet()};
     const sec=hms(f.h,f.m,f.s);if(!sec||sec<r.dist*120||sec>r.dist*1200)return err(T('Bitte eine gültige Endzeit eingeben.','Please enter a valid finish time.'));
     const hr=f.hr===''?null:+f.hr;if(hr!=null&&!(hr>=80&&hr<=230))return err(T('Puls zwischen 80 und 230.','Heart rate between 80 and 230.'));
     let h1=null;if(String(f.h1||'').trim()){h1=parseDur(String(f.h1).trim());if(!h1||Number.isNaN(h1)||h1<sec*.35||h1>sec*.65)return err(T('Die Zeit der 1. Hälfte passt nicht zur Endzeit.','The first-half time does not fit the finish time.'))}
     const gain=f.gain===''||f.gain==null?null:Math.round(pnum(f.gain));if(!f.rpe)return err(T('Bitte antippen, wie anstrengend das Rennen war (1–10).','Please tap how hard the race was (1–10).'));const rpe=+f.rpe;
-    const pred=r.res&&r.res.pred?r.res.pred:showPred(r.dist)?Math.round(predict(vdotOf(S),r.dist)):null;
+    const pred=r.res&&r.res.pred?r.res.pred:showPred(r.dist)?Math.round(predReal(r.dist).now):null;
     r.res={sec,hr,h1,gain:Number.isNaN(gain)?null:gain,cond:f.cond,rpe,pred,at:Date.now()};
     // also as a training entry (load, entries, milestones)
-    const ps=planSession(r.date),x={s:ps&&ps.type==='race'?ps:{type:'race',title:r.name,km:r.dist,zone:'Z5'},done:true,type:'race',km:r.dist,sec,pace:Math.round(sec/r.dist),hr,rpe,gain:r.res.gain,elev:r.res.gain!=null?elevIdx(r.res.gain):0,src:'race',raceId:r.id,at:Date.now()};
+    const ps=planSession(r.date),lg=raceLog(r);let x={s:ps&&ps.type==='race'?ps:{type:'race',title:r.name,km:r.dist,zone:'Z5'},done:true,type:'race',km:r.dist,sec,pace:Math.round(sec/r.dist),hr,rpe,gain:r.res.gain,elev:r.res.gain!=null?elevIdx(r.res.gain):0,src:'race',raceId:r.id,at:Date.now()};
+    if(lg&&lg.done&&logKm(lg)>r.dist*1.02&&(lg.impSum||lg.core)){x=Object.assign({},lg,{type:'race',pace:Math.round(sec/r.dist),rpe,raceId:r.id,at:Date.now(),core:Object.assign({},lg.core||{},{kind:'race',km:r.dist,sec,hr:hr||null,h1:h1||null,how:lg.core&&lg.core.sec===sec?lg.core.how:'hand'})});delete x.id;delete x.date}
     if(ps&&ps.type==='race'&&(!S.logs[r.date]||S.logs[r.date].raceId===r.id||S.logs[r.date].type==='race'))S.logs[r.date]=x;
-    else{S.extra=(S.extra||[]).filter(e=>e.raceId!==r.id);x.id='race-'+r.id;x.date=r.date;S.extra.push(x)}
+    else{S.extra=(S.extra||[]).filter(e=>e.raceId!==r.id&&e!==lg);x.id='race-'+r.id;x.date=r.date;S.extra.push(x)}
     save();ui.sheet={kind:'raceFb',id:r.id};render()},
   raceResDel(){const r=S.races.find(x=>x.id===ui.rr.id);if(!r)return;delete r.res;if(S.logs[r.date]&&S.logs[r.date].raceId===r.id)delete S.logs[r.date];S.extra=(S.extra||[]).filter(e=>e.raceId!==r.id);save();ui.sheet=null;render()},
   raceFbOpen(el){ui.sheet={kind:'raceFb',id:el.dataset.v};renderSheet()},
@@ -377,7 +385,7 @@ ui.auth={mode:Object.keys(a.users).length?'login':'create',name:'',pw:'',pw2:'',
     ui.lf={mode:runPl||planAlt?'plan':'extra',assign:runPl?A.assign:planAlt?'plan':'extra',date:d,kind:'alt',sport:A.sport||'',sportTxt:'',dur:'',dist:'',gain:'',hr:'',rpe:null,type:'easy',km:'',pace:'',elev:null,reps:'',h1p:'',h1h:'',h2p:'',h2h:''};ui.lfErr='';ui.sheet={kind:'run'};renderSheet()},
   openExtra(){ui.lf={mode:'extra',kind:'run',date:today(),type:'easy',km:'',pace:'',hr:'',elev:0,rpe:null,dur:'',sport:'',reps:'',h1p:'',h1h:'',h2p:'',h2h:''};ui.lfErr='';ui.sheet={kind:'run'};renderSheet()},
   lfSet(el){const v=el.dataset.v,k=el.dataset.k,f=ui.lf;f[k]=isNaN(+v)?v:+v;if(k==='elev'&&f.gain!==''&&f.gain!=null&&elevIdx(+f.gain)!==+v)f.gain='';
-    if(k==='type'&&f.imp)lfPrefill(f);if(k==='sport')ui.lfSportAll=false;
+    if(k==='type'&&f.imp){ui.mkCore=null;lfPrefill(f);partsPrefill(f)}if(k==='sport')ui.lfSportAll=false;
     ui.lfErr='';renderSheet()},
   raceDay(el){ui.sheet={kind:'raceDay',id:el.dataset.v};renderSheet();const sh=$('#sheet');if(sh)sh.scrollTop=0},
   rdPrint(){document.body.classList.add('printing');setTimeout(()=>{window.print();document.body.classList.remove('printing')},50)},
@@ -405,7 +413,7 @@ ui.auth={mode:Object.keys(a.users).length?'login':'create',name:'',pw:'',pw2:'',
   lfSportAll(){ui.lfSportAll=true;renderSheet()},
   lfDate(el){const f=ui.lf,d=el.dataset.v;f.date=d;const pl=planSession(d),logged=S.logs[d];
     if(f.kind==='alt'){const can=pl&&!['rest','race'].includes(pl.type)&&!logged&&d>=S.plan.startMonday;f.mode=can?'plan':'extra';f.assign=can&&pl.type==='alt'?'plan':'extra'}
-    else{const toPlan=pl&&pl.type!=='rest'&&pl.type!=='alt'&&!logged&&d>=S.plan.startMonday;f.mode=toPlan?'plan':'extra';f.assign='plan';if(f.imp){if(f.imp.ser){applyPlanFit(f.imp,toPlan?plannedFor(d)||pl:null);const v=f.imp.iv;f.wsec=v&&v.wt?fmtTime(v.wt):'';f.reps=v&&v.n>1?String(v.n):''}f.type=guessType(f.imp,toPlan?pl:null);lfPrefill(f)}}
+    else{const toPlan=pl&&pl.type!=='rest'&&pl.type!=='alt'&&!logged&&d>=S.plan.startMonday;f.mode=toPlan?'plan':'extra';f.assign='plan';if(f.imp){if(f.imp.ser){applyPlanFit(f.imp,toPlan?plannedFor(d)||pl:null);const v=f.imp.iv;f.wsec=v&&v.wt?fmtTime(v.wt):'';f.reps=v&&v.n>1?String(v.n):''}f.type=guessType(f.imp,toPlan?pl:null);ui.mkCore=null;lfPrefill(f);partsPrefill(f)}}
     ui.lfErr='';renderSheet()},
   importAct(el){ui.altPick=el&&el.dataset&&el.dataset.alt?Object.assign({},ui.altSel):null;ui.impFor=el&&el.dataset&&el.dataset.d||null;
     // first time: a short guide how the file gets onto the phone; afterwards straight to the file picker
@@ -515,7 +523,7 @@ ui.auth={mode:Object.keys(a.users).length?'login':'create',name:'',pw:'',pw2:'',
   pbNew(){ui.pbf={id:null,dist:10,h:'',m:'',s:'',date:today(),name:'',ref:false};ui.pbErr='';ui.sheet={kind:'pb'};renderSheet()},
   pbEdit(el){const p=S.pbs.find(x=>x.id===el.dataset.v);if(!p)return;const r=S.profile.ref;
     ui.pbf={id:p.id,dist:p.dist,h:Math.floor(p.sec/3600)||'',m:Math.floor(p.sec%3600/60),s:Math.round(p.sec%60),date:p.date,name:p.name||'',ref:!!(r&&r.pb===p.id)};ui.pbErr='';ui.sheet={kind:'pb'};renderSheet()},
-  pbFromRace(el){const d=el.dataset.d,l=S.logs[d],km=l.s.km,sec=Math.round(l.pace*km);
+  pbFromRace(el){const d=el.dataset.d,l=S.logs[d],km=l.core?l.core.km:l.s.km,sec=l.core?l.core.sec:Math.round(l.pace*km);
     ui.pbf={id:null,dist:km,h:Math.floor(sec/3600)||'',m:Math.floor(sec%3600/60),s:sec%60,date:d,name:l.s.title,ref:false};ui.pbErr='';ui.sheet={kind:'pb'};renderSheet()},
   pbSet(el){ui.pbf[el.dataset.k]=+el.dataset.v;renderSheet()},
   pbDelAsk(){ui.pbf.del=true;renderSheet()},

@@ -126,8 +126,8 @@ function volChart(){
 }
 function vdotChart(bare){
   const h=S.adapt.history.filter(x=>x.vdot);if(h.length<3)return'';if(bare&&!detailOn())return'';const vv=h.map(x=>x.vdot);if(Math.max(...vv)-Math.min(...vv)<.3)return'';
-  const W0=400,H0=170,L=34,R=12,T=12,B=28,ticks=niceTicks(Math.min(...h.map(x=>x.vdot))-.5,Math.max(...h.map(x=>x.vdot))+.5);
-  const x=i=>L+(W0-L-R)*i/(h.length-1),y=v=>T+(H0-T-B)*(1-(v-ticks[0])/(ticks[ticks.length-1]-ticks[0]));
+  const W0=400,H0=170,L=34,R=12,TP=12,B=28,ticks=niceTicks(Math.min(...h.map(x=>x.vdot))-.5,Math.max(...h.map(x=>x.vdot))+.5);
+  const x=i=>L+(W0-L-R)*i/(h.length-1),y=v=>TP+(H0-TP-B)*(1-(v-ticks[0])/(ticks[ticks.length-1]-ticks[0]));
   return`<div class="${bare?'vdin':'card'}"><div class="spread"><h3>${bare?T('Verlauf Leistungsindex','Performance-index history'):'Leistungsindex'}</h3><span class="num" style="font-size:20px">${h[h.length-1].vdot.toFixed(1)}</span></div>
     <p class="hint" style="margin:2px 0 8px">VDOT nach jeder Auswertung (alle zwei Wochen). Er steigt, wenn deine Tempoeinheiten schneller sind als vorgegeben.</p>
     <svg class="chart" viewBox="0 0 ${W0} ${H0}" role="img" aria-label="Leistungsindex über die Wochen">

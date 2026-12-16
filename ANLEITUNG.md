@@ -181,6 +181,19 @@ Ist dein Profil nur auf diesem Gerät gespeichert, erinnert dich die Übersicht 
 
 Profile ohne Online-Speicher liegen nur im Browser des Geräts. Wenn du Browserdaten löschst, den privaten Modus nutzt oder das Gerät wechselst, sind sie dort nicht vorhanden. Profile mit Online-Speicher sind zusätzlich verschlüsselt online gesichert und nach der Anmeldung auf jedem Gerät verfügbar.
 
+## Wie geht's dir? Krank, erkältet, müde
+
+- In der Übersicht unter der heutigen Einheit: **Gut · Müde · Erkältet · Krank · Schmerzen** antippen.
+- **Erkältet** (nur Hals und Nase, kein Fieber): nur locker, höchstens 40 min. **Krank** (Fieber, Gliederschmerzen, Magen-Darm): Ruhe. Der Plan passt die ganze Woche an.
+- Jeden Tag fragt die App «Noch erkältet?». Bist du wieder fit, tippe **«Wieder gut»**. Danach folgen lockere Tage; die erste harte Einheit kommt erst nach zwei beschwerdefreien Läufen.
+
+## Woche anpassen
+
+- In der Übersicht «Woche anpassen» oder im Trainingsplan bei dieser bzw. nächster Woche.
+- Tage am Griff ziehen oder zwei Tage nacheinander antippen: Sie werden getauscht, auch Ruhetage.
+- Rot heisst: zwei harte Tage hintereinander. «Vorschlag übernehmen» ordnet es mit möglichst wenig Änderungen.
+- **«Heute geht nicht»**: Die App verschiebt die heutige Einheit selbst auf einen freien Tag oder lässt die unwichtigste weg.
+
 ## Ein Lauf, mehrere Abschnitte
 
 - **Gesamt** (mit Ein- und Auslaufen) zählt für Umfang und Belastung, der **Kernteil** für die Leistung.

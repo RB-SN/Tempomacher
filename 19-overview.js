@@ -50,6 +50,7 @@ function renderHome(){
   const reauth=sync==='auth'?`<button class="nudge" data-act="logout"><b>${T('Bitte neu anmelden','Please sign in again')}</b>${T('Passwort geändert oder Anmeldung abgelaufen','Password changed or sign-in expired')}<span>›</span></button>`:'';
   const P=S.pause,pz=P&&P.to>=addD(t,-1)&&P.from<=addD(t,13)?`<div class="nudge" style="background:color-mix(in srgb,var(--z1) 18%,var(--surface))"><b>${P.from>t?T('Pause ab ','Break from ')+fdate(P.from):T('Pause','Break')} · ${pauseL()[P.reason||'other']}</b>${P.to>=t?T(' bis ',' until ')+fdate(P.to):T(' · Wiedereinstieg läuft',' · returning')}<span>${P.to>=t?`<button class="link" data-act="pauseEnd">${T('Früher zurück','Back earlier')}</button>`:''}</span></div>`:'';
   const wkP=planWeek(cw),wDone=Math.round(weekDoneKm(cw)),wPlan=wkP?Math.round(wkP.km):0;
+  if(S.profile.layout!=='classic')return homeV3(reauth+pz);
   return`<div class="hm">${reauth}${pz}${healthNote()}${introCard()}
     ${painFlag()}${todayBlock()}
     ${goalStrip()}

@@ -178,6 +178,14 @@ Jede Qualitätseinheit wird aus einer Bibliothek von Formen mit gleicher Wirkung
 
 Jede Einheit nennt Pace (oder Gefühl), Trabpause und den Pulsbereich der Belastungen. Bei kurzen Intervallen gilt er gegen Ende der Wiederholung, weil der Puls nachhinkt. Renntempo hat überall denselben Bereich (Marathon 78–88 %, Halbmarathon 84–91 % der HFmax), auch in der Testauswertung und im Renntag-Plan. Schwellenarbeit pro Einheit höchstens rund 8 km (Daniels: etwa 10 % des Wochenumfangs).
 
+### Abwechslung
+
+Jede Einheiten-Art (Fahrtspiel, Hügel, Tempolauf, Schwellenintervalle, Intervalle, Wiederholungen, Renntempo) hat mehrere Varianten. Die Reihenfolge ist gemischt und wiederholt dieselbe Variante frühestens nach so vielen Wochen, wie es Varianten gibt (bis 6). Sie bleibt gleich, wenn der Plan neu berechnet wird. Lange Läufe schwanken in der Länge in einer Welle (×1.00 · 1.10 · 0.88 · 1.14 · 0.94 · 1.06, nie über die Obergrenze) und wechseln in Fitness- und Basisphasen die Form: nach Gefühl, nach Zeit, mit Fahrtspiel-Einlagen (alle 10 min 1 min zügig), hügelig, progressiv bis ans obere Ende des Grundlagentempos.
+
+### Krankheit und Wiedereinstieg
+
+Erkältet (nur über dem Hals, kein Fieber): lockere Läufe bis 40 min, keine Intensität. Krank: Ruhe. Schmerzen: nicht laufen, schmerzfreies Alternativtraining. Danach mindestens so viele lockere Tage, wie die Krankheit dauerte (mindestens 2; langer Lauf 70 %). Die erste harte Einheit folgt nach zwei Läufen ohne Beschwerden und ist ein kurzer Tempolauf. Kranktage zählen in der Auswertung nicht als verpasst. Müde: an diesem Tag locker statt intensiv.
+
 ### Steigerungen und Bergsprints
 
 Nach lockeren Läufen (nicht in Erholungs- und Tapering-Wochen) bis zu zweimal pro Woche **Steigerungen**: 6–8 × 20 s flach, bis etwa 95 % steigern, 60 s gehen. Eine davon wird ab etwas Lauferfahrung zu **Bergsprints**: 6–8 (Basisphase) bzw. 8–10 × 8–10 s maximal einen steilen Hügel hoch (6–10 %), 2 min Gehpause. Gibt es pro Woche nur einen Platz, wechseln Steigerungen und Bergsprints wöchentlich ab. Die Sprints sind zu kurz, um viel Laktat zu bilden: Sie trainieren Kraft, Abdruck und Nervensystem und vergrössern die Tempo-Reserve, ohne die Erholung zu belasten.

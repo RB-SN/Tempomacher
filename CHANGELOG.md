@@ -1,5 +1,9 @@
 # Versionsverlauf
 
+## 4.3.1 – Dezember 2026
+
+- Fehler behoben: «Fortschritt» brach mit «T2 is not a function» ab, sobald der Verlauf des Leistungsindex angezeigt wurde.
+
 ## 4.3.0 – Dezember 2026 · Ruhiger, flexibler, abwechslungsreicher
 
 - **Neue Übersicht («eine Frage pro Bildschirm»):** oben die Einheit von heute mit «Wie geht's dir?» und dem optionalen Morgen-Check, darunter die Woche als Leiste, dann das Rennen und die Neuigkeiten als je ein Chip. Wochenrückblick, Hinweise, Ausblick und Coach liegen gesammelt hinter «Neuigkeiten»; Zahlen und Kacheln unter «Fortschritt».

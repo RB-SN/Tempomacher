@@ -58,7 +58,7 @@ function sessCard(date,s,label){
 }
 function weekLane(mon,title){
   const t=today();
-  return`<div><div class="lane-l">${title}</div><div class="lane">${[...Array(7)].map((_,i)=>{const d=addD(mon,i),s=d===t&&!S.logs[d]?effective(d).s:planSession(d),l=S.logs[d];
+  return`<div><div class="lane-l">${title}</div><div class="lane">${[...Array(7)].map((_,i)=>{const d=addD(mon,i),s=d>=t&&!S.logs[d]?effective(d).s:planSession(d),l=S.logs[d];
     const isRace=s&&s.type==='race',zc=s&&s.type!=='rest'?`--zc:var(--${s.type==='race'?'hot':s.type==='alt'?'z1':s.zone.toLowerCase()})`:'';
     const xs=(S.extra||[]).filter(x=>x.date===d&&x.done),xkm=xs.reduce((a,x)=>a+logKm(x),0);
     const kk=l&&l.done||xs.length?'<span class="ok">✓</span>':l?'–':isRace?'⚑':s&&s.type==='alt'?'alt':s&&s.type!=='rest'?fk(s.km):'';
@@ -67,7 +67,7 @@ function weekLane(mon,title){
       <span class="dn">${DOWS[i]}</span><span class="dd">${pd(d).getDate()}</span><span class="kk">${kk}</span></button>`}).join('')}</div></div>`;
 }
 function dayRow(d,s){
-  const l=S.logs[d],t=today();if(d===t&&!l){const e=effective(d);if(e.s&&e.s.adjusted)s=e.s}
+  const l=S.logs[d],t=today();if(d>=t&&!l){const e=effective(d);if(e.s&&e.s.adjusted)s=e.s}
   const z=s.type==='rest'?'':`<span class="zbar" style="background:var(--${s.type==='race'?'hot':s.type==='alt'?'z1':s.zone.toLowerCase()})"></span>`;
   return`<button class="li ${d===t?'isToday':''}${s.optional&&!l?' optl':''}" data-act="openDay" data-d="${d}"><span class="dt">${DOWS[dow(d)]}<b>${pd(d).getDate()}</b></span>
     <span class="t">${z}${esc(s.title)}${s.adjusted&&!l?`<span class="pill n" style="margin-left:6px">${T('angepasst','adjusted')}</span>`:''}<small>${s.tag?esc(s.tag)+' · ':''}${s.type==='rest'?'':s.type==='alt'?'Alternativ, freiwillig':ZONES[s.zone].n}${l?(l.done?' · erledigt ✓':' · nicht durchgeführt'):''}</small></span>

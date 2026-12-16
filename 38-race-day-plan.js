@@ -154,6 +154,8 @@ function renderSheet(){
     :!log&&s&&s.type!=='rest'&&date>t&&date<=addD(t,13)?`<div class="row" style="margin-top:14px;justify-content:space-between;align-items:center"><button class="link" data-act="moveAsk" data-d="${date}">${T('Verschieben','Move')}</button><button class="btn ghost" data-act="closeSheet">${T('Schliessen','Close')}</button></div>`
     :`<div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn ghost" data-act="closeSheet">${T('Schliessen','Close')}</button></div>`}`;
   }
+  if(kind==='week')h=weekEditHTML();
+  if(kind==='news')h=newsHTML();
   if(kind==='move'){const a=date,x=planSession(a),opts=moveTargets(a);
     h=`<div class="label">${fdate(a)} · ${esc(x?x.title:'')}</div><h2 class="d" style="font-size:26px;margin:4px 0 6px">${T('Verschieben auf …','Move to …')}</h2>
     <p class="hint" style="margin:0 0 12px">${T('Liegt an dem Tag schon eine Einheit, werden die beiden getauscht. Zwei harte Tage hintereinander (Intervalle, Schwelle, langer Lauf) sind gesperrt, damit du dich erholen kannst.','If there is already a session on that day, the two are swapped. Two hard days in a row (intervals, threshold, long run) are blocked so you can recover.')}</p>

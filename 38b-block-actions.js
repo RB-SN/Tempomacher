@@ -12,6 +12,14 @@ Object.assign(ACT,{
   mkNone(){const f=ui.lf,a=f&&f.imp;if(!a)return;a.iv=null;mkAfter(f)},
   addFileAct(){addFilePick()},
   lfToRun(){toRunForm()},
+  feelAct(el){feelSet(el.dataset.v)},
+  wkOpenAct(el){wkOpen(el.dataset.v||monday(today()))},
+  wkTap(el){const W0=ui.wk;if(!W0)return;if(W0.skipTap&&Date.now()-W0.skipTap<400)return;const i=+el.dataset.v;if(W0.pick==null){W0.pick=i;renderSheet()}else if(W0.pick===i){W0.pick=null;renderSheet()}else wkMove(W0.pick,i)},
+  wkProp(){const W0=ui.wk;const p=wkPropose(W0.mon,W0.arr,W0.lock);if(p){W0.arr=p;renderSheet()}},
+  wkCant(){wkCantToday()},
+  newsOpen(){ui.sheet={kind:'news'};renderSheet()},
+  toggleFut(){ui.showFut=!ui.showFut;render()},
+  wkSaveAct(){wkSave()},
   strTog(el){const d=el.dataset.d;if(!d||d>today())return;S.strDone=S.strDone||{};const on=!(S.strDone[d]&&S.strDone[d].v);S.strDone[d]={v:on?1:0,at:Date.now()};save();render()}});
 // threshold from the watch (profile)
 Object.assign(ACT,{

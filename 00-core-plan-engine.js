@@ -213,6 +213,10 @@ const W={
     if(v==='medium')return mk(c,{...b,title:T('Mittellanger Lauf','Medium-long run'),structure:[T(`${fk(km)} km locker im Grundlagentempo`,`${fk(km)} km easy at base pace`)],note:T('Ausdauer ohne zusätzliche Intensität: Diese Woche steckt das Marathontempo schon im langen Lauf.','Endurance without extra intensity: this week the marathon pace is already in the long run.')});
     if(v==='b2b')return mk(c,{...b,title:'Mittellanger Lauf (Back-to-Back)',structure:[`${fk(km)} km locker`],note:'Am Tag vor dem langen Lauf: deine Beine lernen, vorermüdet weiterzulaufen.'});
     if(v==='runwalk')return mk(c,{...b,title:'Längeres Lauf-Geh-Training',structure:[rwText(km,c,st||0)],note:'Gleichmässig bleiben. Ziel ist, die Dauer ohne Erschöpfung zu schaffen.'});
+    if(v==='surge')return mk(c,{...b,variant:'surge',title:T('Langer Lauf mit Fahrtspiel-Einlagen','Long run with fartlek surges'),structure:[T(`${fk(km)} km locker`,`${fk(km)} km easy`),T(`ab km 3 alle 10 min 1 min zügig (etwa 10-km-Gefühl), danach sofort wieder locker`,`from km 3, every 10 min 1 min brisk (about 10 km feel), then straight back to easy`)].concat(fu?[fu]:[]),note:T('Die Einlagen halten die Beine wach und den langen Lauf kurzweilig. Sie sind kurz: Der Lauf bleibt ein ruhiger Grundlagenlauf.','The surges keep your legs awake and the long run lively. They are short: the run stays an easy aerobic run.')});
+    if(v==='hilly')return mk(c,{...b,variant:'hilly',title:T('Langer Lauf, hügelig','Long run, hilly'),pace:[c.pc.E[0],c.pc.E[1]*1.1],structure:[T(`${fk(km)} km auf einer hügeligen Strecke oder im Gelände`,`${fk(km)} km on a hilly route or off-road`),T('Bergauf bewusst ruhig (Puls zählt, nicht die Pace), bergab locker rollen lassen','Uphill deliberately calm (heart rate counts, not pace), roll easily downhill')].concat(fu?[fu]:[]),note:T('Hügel machen den langen Lauf kräftiger, ohne ihn schneller zu machen.','Hills make the long run stronger without making it faster.')});
+    if(v==='time'){const m=Math.round(km*mid2(c.pc.E)/60/5)*5;return mk(c,{...b,variant:'time',title:T(`Langer Lauf ${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`,`Long run ${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`),structure:[T(`${m} min locker nach Zeit, nicht nach Kilometern`,`${m} min easy by time, not by kilometres`),T('Strecke frei wählen, gerne eine neue','Choose any route, ideally a new one')].concat(fu?[fu]:[]),note:T('Nach Zeit zu laufen nimmt den Druck von der Pace: Die Dauer ist der Reiz.','Running by time takes the pressure off pace: the duration is the stimulus.')})}
+    if(v==='progz'){const f=r05(Math.max(2,km/3));return mk(c,{...b,variant:'progz',title:T('Langer Lauf, progressiv','Long run, progressive'),structure:[T(`${fk(r05(km-f))} km locker`,`${fk(r05(km-f))} km easy`),T(`letzte ${fk(f)} km langsam steigern bis ans obere Ende des Grundlagentempos (${pace(c.pc.E[0])}), nicht schneller`,`last ${fk(f)} km gradually up to the fast end of easy pace (${pace(c.pc.E[0])}), no faster`)].concat(fu?[fu]:[]),note:T('Ein ruhiger Lauf mit einem kontrollierten Finish: Du lernst, auf müden Beinen sauber zu laufen.','An easy run with a controlled finish: you learn to run cleanly on tired legs.')})}
     if(v==='gen'){const m=Math.round(km*mid2(c.pc.E)/60/5)*5;return mk(c,{...b,title:'Längerer Lauf nach Gefühl',structure:[`Ca. ${m} min locker, gerne auf einer schönen Strecke`],note:'Kein Druck auf Distanz oder Tempo. Kürzer ist auch gut.'})}
     return mk(c,{...b,title:'Langer Lauf',structure:[`${fk(km)} km gleichmässig im Grundlagentempo`].concat(fu?[fu]:km>=18?['Ab 75 min Verpflegung testen (Wasser, Kohlenhydrate)']:[]),note:'Ruhig bleiben. Die zweite Hälfte darf minimal schneller sein als die erste.'});
   },
@@ -222,31 +226,34 @@ const W={
       note:T(`Test ${no} von ${of}: Er zeigt, ob dein Zieltempo sitzt, und gibt dir Sicherheit für den Renntag. Gleichmässig laufen, nicht schneller als vorgegeben. Danach den Kilometer-Splits-Screenshot hochladen (oder Pace und Puls beider Hälften eintragen): Daraus beurteilt der Coach Pulsniveau und Decoupling.`,`Test ${no} of ${of}: it shows whether your goal pace is there and gives you confidence for race day. Run evenly, not faster than prescribed. Afterwards upload the kilometre-splits screenshot (or enter pace and heart rate of both halves): from it the coach judges heart-rate level and decoupling.`)})},
   // ---- quality sessions: a library of variants that rotate week by week (same purpose, different form) ----
   // every variant states pace or effort, the recovery jog and the heart-rate range of the work phases
-  fartlek(c,j,light){const b0=c.exp===0,Z=hz(c,'Z4'),zp=(c.pc.I+c.pc.T)/2,V=light||b0?[0,1,2,3]:[0,1,2,3,4,5],v=V[vix(c,'f')%V.length];let st,ws,rs,n,t,reps;
+  fartlek(c,j,light){const b0=c.exp===0,Z=hz(c,'Z4'),zp=(c.pc.I+c.pc.T)/2,V=b0?[0,1,2,3]:light?[0,1,2,3,5,6]:[0,1,2,3,4,5,6],v=V[vpick(c,'f',V.length)];let st,ws,rs,n,t,reps;
     if(v===0){n=light?6:Math.min(b0?4+j:6+j,b0?8:10);const r=b0?120:60;ws=n*60;rs=n*r;reps=n;t=T('Fahrtspiel 1 min','Fartlek 1 min');st=[T(`${n} × 1 min zügig`,`${n} × 1 min brisk`),T(`Trabpause je ${jogS(r)}${b0?' (gehen erlaubt)':''}`,`Jog recovery ${jogS(r)} each${b0?' (walking allowed)':''}`)]}
     else if(v===1){const P=j>=2&&!light?[1,2,3,4,3,2,1]:[1,2,3,2,1];ws=P.reduce((a,b)=>a+b,0)*60;rs=ws/2;reps=P.length;t=T('Pyramiden-Fahrtspiel','Pyramid fartlek');st=[T(`${P.join('-')} min zügig`,`${P.join('-')} min brisk`),T('Trabpause jeweils halb so lang wie der Abschnitt davor','Jog recovery half as long as the section before')]}
     else if(v===2){const k=light||b0?1:2,m=light?10:8;ws=k*m*30;rs=k*m*30+(k-1)*180;reps=k*m;t=T('30/30-Fahrtspiel','30/30 fartlek');st=[T(`${k>1?k+' × (':''}${m} × 30 s zügig / 30 s locker traben${k>1?')':''}`,`${k>1?k+' × (':''}${m} × 30 s brisk / 30 s easy jog${k>1?')':''}`)].concat(k>1?[T('3 min Trab zwischen den Serien','3 min jog between sets')]:[])}
     else if(v===3){n=light?4:Math.min(4+j,7);ws=n*120;rs=n*60;reps=n;t=T('Fahrtspiel 2 min','Fartlek 2 min');st=[T(`${n} × 2 min zügig`,`${n} × 2 min brisk`),T('Trabpause je 1 min','Jog recovery 1 min each')]}
     else if(v===4){ws=2*90+4*60+4*30+4*15;rs=ws;reps=14;t=T('Mona-Fartlek','Mona fartlek');st=[T('2 × 90 s, 4 × 60 s, 4 × 30 s, 4 × 15 s zügig','2 × 90 s, 4 × 60 s, 4 × 30 s, 4 × 15 s brisk'),T('Trabpause jeweils gleich lang wie der Abschnitt davor (zusammen 20 min)','Jog recovery as long as the section before (20 min in total)')]}
+    else if(v===6){const n=light?3:Math.min(3+Math.floor(j/2),5);ws=n*240;rs=n*120;reps=n;t=T('Fahrtspiel 4 min','Fartlek 4 min');st=[T(`${n} × 4 min zügig, aber kontrolliert (Halbmarathon-Gefühl)`,`${n} × 4 min brisk but controlled (half-marathon feel)`),T('Trabpause je 2 min','Jog recovery 2 min each')]}
     else{const k=j>=2?3:2;ws=k*6*60;rs=k*2*60+(k-1)*120;reps=k*3;t=T('Leiter-Fahrtspiel','Ladder fartlek');st=[T(`${k} × (3 min – 2 min – 1 min zügig)`,`${k} × (3 min – 2 min – 1 min brisk)`),T('Je 1 min Trab, 2 min Trab zwischen den Serien','1 min jog each, 2 min jog between sets')]}
     return mk(c,{type:'fartlek',title:light?T('Lockeres ','Easy ')+t:t,km:2+ws/zp+rs/c.pc.E[1]+1.5,zone:'Z4',pace:[c.pc.I,c.pc.T],interval:true,quality:true,reps,
       structure:[T('2 km einlaufen','2 km warm-up'),...st,T(`Puls gegen Ende der zügigen Abschnitte ${Z}`,`Heart rate towards the end of the brisk sections ${Z}`),T('1.5 km auslaufen','1.5 km cool-down')],note:T('Zügig heisst etwa 10-km-Renngefühl, nicht sprinten. Abwechslung hält den Kopf frisch, die Wirkung ist dieselbe.','Brisk means about 10 km race feel, no sprinting. Variety keeps you fresh; the effect is the same.')})},
-  hills(c,j){const b0=c.exp===0,v=vix(c,'h')%4,Z=hz(c,'Z4');let st,ws,reps,t;
+  hills(c,j){const b0=c.exp===0,v=b0?vpick(c,'h',4):vpick(c,'h',6),Z=hz(c,'Z4');let st,ws,reps,t;
     if(v===0){const n=b0?Math.min(4+j,8):Math.min(6+j,10);ws=n*60;reps=n;t=T('Hügelsprints 60 s','Hill reps 60 s');st=[T(`${n} × 60 s bergauf zügig (Anstrengung 8/10)`,`${n} × 60 s uphill brisk (effort 8/10)`),T('Trabpause: locker zurücktraben (ca. 90 s)','Recovery: jog back down easily (about 90 s)')]}
     else if(v===1){const n=Math.min(8+j,12);ws=n*30;reps=n;t=T('Kurze Bergintervalle','Short hill reps');st=[T(`${n} × 30 s steil bergauf, kräftig (9/10)`,`${n} × 30 s up a steep hill, powerful (9/10)`),T('Pause: zurückgehen oder sehr locker traben (ca. 90 s)','Recovery: walk or jog very easily back down (about 90 s)')]}
     else if(v===2){const n=b0?3:Math.min(4+Math.floor(j/2),6);ws=n*120;reps=n;t=T('Lange Hügel','Long hills');st=[T(`${n} × 2 min an einem längeren Anstieg (4–6 %), kontrolliert hart (7–8/10)`,`${n} × 2 min on a longer climb (4–6 %), controlled hard (7–8/10)`),T('Trabpause: locker zurücktraben (ca. 2–3 min)','Recovery: jog back down easily (about 2–3 min)')]}
+    else if(v===4){const n=Math.min(3+Math.floor(j/2),5);ws=n*180;reps=n;t=T('Hügel 3 min','Hills 3 min');st=[T(`${n} × 3 min an einem gleichmässigen Anstieg (3–5 %), im Schwellengefühl (7/10)`,`${n} × 3 min on a steady climb (3–5 %), at threshold feel (7/10)`),T('Trabpause: locker zurücktraben','Recovery: jog back down easily')]}
+    else if(v===5){const n=Math.min(6+j,10);ws=n*45;reps=n;t=T('Hügel-Fahrtspiel','Hill fartlek');st=[T(`Hügelige Runde: ${n} Anstiege (je ca. 30–60 s) zügig hinauf (8/10)`,`Hilly loop: ${n} climbs (about 30–60 s each) brisk up (8/10)`),T('Dazwischen und bergab locker weiterlaufen','Easy running in between and downhill')]}
     else{const P=j>=2?[30,60,90,60,30,60,30]:[30,60,90,60,30];ws=P.reduce((a,b)=>a+b,0);reps=P.length;t=T('Hügel-Pyramide','Hill pyramid');st=[T(`Bergauf ${P.join('-')} s zügig`,`Uphill ${P.join('-')} s brisk`),T('Trabpause: jeweils locker zurücktraben','Recovery: jog back down easily each time')]}
     return mk(c,{type:'hills',title:t,km:2.5+2*ws/(c.pc.T*1.15)+2,zone:'Z4',pace:null,interval:true,quality:true,reps,
       structure:[T('2.5 km einlaufen bis zum Hügel','2.5 km warm-up to the hill'),...st,T(`Puls gegen Ende der Anstiege ${Z} (hinkt nach, Tempo nach Gefühl)`,`Heart rate at the end of the climbs ${Z} (it lags; pace by feel)`),T('2 km auslaufen','2 km cool-down')],
       note:T('Kraft und Laufökonomie: aufrecht bleiben, kurze schnelle Schritte, Arme aktiv.','Strength and running economy: stay upright, short quick steps, active arms.')})},
-  tempo(c,j,short){const P=c.pc.T,a=c.amb&&c.d>=5?c.amb:0,m=Math.max(10,a?Math.max(Math.min(short?Math.min(12+2*j,20):Math.min(18+3*j,35),Math.round(capK(c,.1,4)*P/60)),Math.min(Math.round((c.wkKm||0)*(short?.075:.09)*(a===2?1.1:1)*P/60),40)):Math.min(short?Math.min(12+2*j,20):Math.min(18+3*j,c.exp>=2?35:25),Math.round(capK(c,.1,4)*P/60))),v0=vix(c,'t')%4,v=v0===0&&m>25?(m>36?2:1):v0,Z=hz(c,'Z4');let st,ws=m*60,rs=0,t;
+  tempo(c,j,short){const P=c.pc.T,a=c.amb&&c.d>=5?c.amb:0,m=Math.max(10,a?Math.max(Math.min(short?Math.min(12+2*j,20):Math.min(18+3*j,35),Math.round(capK(c,.1,4)*P/60)),Math.min(Math.round((c.wkKm||0)*(short?.075:.09)*(a===2?1.1:1)*P/60),40)):Math.min(short?Math.min(12+2*j,20):Math.min(18+3*j,c.exp>=2?35:25),Math.round(capK(c,.1,4)*P/60))),v0=vpick(c,'t',4),v=v0===0&&m>25?(m>36?2:1):v0,Z=hz(c,'Z4');let st,ws=m*60,rs=0,t;
     if(v===0||m<16){t=short?T('Kurzer Tempolauf','Short tempo run'):T('Tempodauerlauf','Tempo run');st=[T(`${m} min am Stück im Schwellentempo ${pace(P)}`,`${m} min continuously at threshold pace ${pace(P)}`)]}
     else if(v===1){const h=Math.round(m/2);t=T('Tempolauf 2-teilig','Tempo run in two parts');st=[T(`2 × ${h} min im Schwellentempo ${pace(P)}`,`2 × ${h} min at threshold pace ${pace(P)}`),T('Trabpause 2 min','Jog recovery 2 min')];rs=120}
     else if(v===2){const h=Math.max(6,Math.round(m/3));t=T('Tempolauf 3-teilig','Tempo run in three parts');st=[T(`3 × ${h} min im Schwellentempo ${pace(P)}`,`3 × ${h} min at threshold pace ${pace(P)}`),T('Trabpause je 90 s','Jog recovery 90 s each')];rs=180}
     else{const h=Math.round(m/2);t=T('Progressiver Tempolauf','Progressive tempo run');st=[T(`${h} min in ${pace(P+8)}, dann ${m-h} min in ${pace(P)}`,`${h} min at ${pace(P+8)}, then ${m-h} min at ${pace(P)}`)]}
     return mk(c,{type:'tempo',title:t,km:2.5+ws/P+rs/c.pc.E[1]+2,zone:'Z4',pace:band(P),quality:true,track:true,
       structure:[T('2.5 km einlaufen','2.5 km warm-up'),...st,T(`Puls ${Z}; ab der Mitte prüfen`,`Heart rate ${Z}; check from halfway`),T('2 km auslaufen','2 km cool-down')],note:T('Kontrolliert hart: kurze Sätze gehen noch, ein Gespräch nicht mehr.','Controlled hard: short sentences still work, a conversation does not.')})},
-  cruise(c,j){const a=c.amb&&c.d>=5?c.amb:0,tot=a?Math.max(Math.min(5+1.6*j,8,capK(c,.1,4)),Math.min((c.wkKm||0)*(a===2?.1:.09),a===2?10:9)):Math.min(5+1.6*j,c.exp>=2?8:6.5,capK(c,.1,4)),v=vix(c,'c')%6,Z=hz(c,'Z4'),P=c.pc.T;let st,wk,rs,reps,t=T('Schwellenintervalle','Threshold intervals');
+  cruise(c,j){const a=c.amb&&c.d>=5?c.amb:0,tot=a?Math.max(Math.min(5+1.6*j,8,capK(c,.1,4)),Math.min((c.wkKm||0)*(a===2?.1:.09),a===2?10:9)):Math.min(5+1.6*j,c.exp>=2?8:6.5,capK(c,.1,4)),v=vpick(c,'c',6),Z=hz(c,'Z4'),P=c.pc.T;let st,wk,rs,reps,t=T('Schwellenintervalle','Threshold intervals');
     if(v===0){const n=Math.max(3,Math.round(tot/1.6));wk=n*1.6;rs=(n-1)*60;reps=n;st=[T(`${n} × 1.6 km im Schwellentempo ${pace(P)}`,`${n} × 1.6 km at threshold pace ${pace(P)}`),T('Trabpause je 60 s','Jog recovery 60 s each')]}
     else if(v===1){const n=Math.max(4,Math.round(tot));wk=n;rs=(n-1)*60;reps=n;st=[T(`${n} × 1000 m im Schwellentempo ${pace(P)}`,`${n} × 1000 m at threshold pace ${pace(P)}`),T('Trabpause je 60 s','Jog recovery 60 s each')]}
     else if(v===2){const n=Math.max(2,Math.round(tot/2));wk=n*2;rs=(n-1)*90;reps=n;st=[T(`${n} × 2 km im Schwellentempo ${pace(P)}`,`${n} × 2 km at threshold pace ${pace(P)}`),T('Trabpause je 90 s','Jog recovery 90 s each')]}
@@ -255,7 +262,7 @@ const W={
     else{const n=tot>=7.5?3:2;wk=n*3;rs=(n-1)*120;reps=n;st=[T(`${n} × 3 km im Schwellentempo ${pace(P)}`,`${n} × 3 km at threshold pace ${pace(P)}`),T('Trabpause je 2 min','Jog recovery 2 min each')]}
     return mk(c,{type:'cruise',title:t,km:2.5+wk+rs/c.pc.E[1]+2,zone:'Z4',pace:band(P),interval:true,quality:true,track:true,reps,
       structure:[T('2.5 km einlaufen','2.5 km warm-up'),...st,T(`Puls in den Belastungen ${Z}`,`Heart rate in the work phases ${Z}`),T('2 km auslaufen','2 km cool-down')],note:T('Gleichmässig: die letzte Wiederholung so schnell wie die erste.','Even: the last repetition as fast as the first.')})},
-  vo2(c,j){const a=c.amb&&c.d<=12?c.amb:0,tot=a?Math.max(Math.min(4+.5*j,6,capK(c,.08,3)),Math.min((c.wkKm||0)*(a===2?.08:.07),a===2?8:7)):Math.min(4+.5*j,c.exp>=2?6:5,capK(c,.08,3)),V=c.exp>=1?[0,1,2,3,4,5]:[1,3,6],v=V[vix(c,'v')%V.length],Z=hz(c,'Z5'),P=c.pc.I;let st,wk,rs,reps,t=T('Intervalle','Intervals');
+  vo2(c,j){const a=c.amb&&c.d<=12?c.amb:0,tot=a?Math.max(Math.min(4+.5*j,6,capK(c,.08,3)),Math.min((c.wkKm||0)*(a===2?.08:.07),a===2?8:7)):Math.min(4+.5*j,c.exp>=2?6:5,capK(c,.08,3)),V=c.exp>=1?[0,1,2,3,4,5]:[1,3,6],v=V[vpick(c,'v',V.length)],Z=hz(c,'Z5'),P=c.pc.I;let st,wk,rs,reps,t=T('Intervalle','Intervals');
     if(v===0){const n=Math.max(4,Math.round(tot));wk=n;rs=n*140;reps=n;st=[T(`${n} × 1000 m im Intervalltempo ${pace(P)}`,`${n} × 1000 m at interval pace ${pace(P)}`),T('Trabpause je 400 m (ca. 2:20 min)','Jog recovery 400 m each (about 2:20 min)')]}
     else if(v===1){const n=Math.max(5,Math.round(tot/.8));wk=n*.8;rs=n*120;reps=n;st=[T(`${n} × 800 m im Intervalltempo ${pace(P)}`,`${n} × 800 m at interval pace ${pace(P)}`),T('Trabpause je 400 m (ca. 2 min)','Jog recovery 400 m each (about 2 min)')]}
     else if(v===2){const n=Math.max(3,Math.round(tot/1.2));wk=n*1.2;rs=n*180;reps=n;st=[T(`${n} × 1200 m im Intervalltempo ${pace(P)}`,`${n} × 1200 m at interval pace ${pace(P)}`),T('Trabpause je 3 min','Jog recovery 3 min each')]}
@@ -266,7 +273,7 @@ const W={
     return mk(c,{type:'vo2',title:t,km:2.5+wk+rs/c.pc.E[1]+2,zone:'Z5',pace:band(P,.02),interval:true,quality:true,track:true,reps,
       structure:[T('2.5 km einlaufen + 3 Steigerungen','2.5 km warm-up + 3 strides'),...st,T(`Puls gegen Ende der Belastungen ${Z} (hinkt nach)`,`Heart rate towards the end of each rep ${Z} (it lags)`),T('2 km auslaufen','2 km cool-down')],note:T('Die letzten 30 s jeder Wiederholung fühlen sich hart an. Bricht das Tempo stark ein: aufhören.','The last 30 s of each rep feel hard. If the pace drops a lot: stop.')})},
   // speed (repetition pace, Daniels R): short fast reps with full recovery; running economy and speed reserve for 5 and 10 km
-  reps(c,j){const P=c.pc.R,v=vix(c,'v')%3,mx=capK(c,.05,2);let n,len,t,rest;
+  reps(c,j){const P=c.pc.R,v=vpick(c,'v',3),mx=capK(c,.05,2);let n,len,t,rest;
     if(v===0){len=.2;n=Math.min(8+j,12);t=T('Schnelligkeit 200 m','Speed 200 m');rest=T('200 m locker traben','200 m easy jog')}
     else if(v===1){len=.4;n=Math.min(5+j,8);t=T('Schnelligkeit 400 m','Speed 400 m');rest=T('400 m locker traben','400 m easy jog')}
     else{len=.3;n=Math.min(6+j,10);t=T('Schnelligkeit 300 m','Speed 300 m');rest=T('300 m locker traben, nach der Hälfte 3 min','300 m easy jog, 3 min after half of them')}
@@ -274,7 +281,7 @@ const W={
     return mk(c,{type:'vo2',title:t,km:2.5+2*n*len+2,zone:'Z5',hr:[...c.zones.Z5.hr],pace:band(P,.02),interval:true,quality:true,reps:n,
       structure:[T('2.5 km einlaufen + 3 Steigerungen','2.5 km warm-up + 3 strides'),T(`${n} × ${Math.round(len*1000)} m in ${pace(P)} (schnell, aber locker und sauber)`,`${n} × ${Math.round(len*1000)} m at ${pace(P)} (fast but relaxed and smooth)`),T(`Pause: ${rest}, voll erholt starten`,`Recovery: ${rest}, start each rep fully recovered`),T('Puls ist hier kein Massstab, die Pace zählt','Heart rate is no guide here; pace counts'),T('2 km auslaufen','2 km cool-down')],
       note:T('Schnell heisst nicht verbissen: lockere Schultern, schnelle Schritte. Die Pausen sind lang, damit jede Wiederholung gleich schnell und sauber wird.','Fast does not mean strained: loose shoulders, quick steps. Recoveries are long so every rep is equally fast and clean.')})},
-  rp(c,j,sharp){const d=c.d,RP=c.pc.RP,z=zoneFor(c.pc,RP),Z=d<=43?hzRP(c):hz(c,z),v=vix(c,'r')%3;let n,len,rest,restKm,line;
+  rp(c,j,sharp){const d=c.d,RP=c.pc.RP,z=zoneFor(c.pc,RP),Z=d<=43?hzRP(c):hz(c,z),v=vpick(c,'r',3);let n,len,rest,restKm,line;
     if(d<=5.5){[[len,n,rest,restKm]]=[sharp?[1,3,T('400 m Trab','400 m jog'),.4]:[[1,Math.min(4+j,6),T('400 m Trab (ca. 2 min)','400 m jog (about 2 min)'),.4],[.8,Math.min(5+j,7),T('200 m Trab (ca. 75 s)','200 m jog (about 75 s)'),.2],[1.6,Math.min(2+Math.floor(j/2),3),T('3 min Trab','3 min jog'),.5]][v]]}
     else if(d<=12){[[len,n,rest,restKm]]=[sharp?[2,2,T('600 m Trab','600 m jog'),.6]:[[2,Math.min(3+Math.floor(j/2),4),T('600 m Trab (ca. 3 min)','600 m jog (about 3 min)'),.6],[1,Math.min(5+j,7),T('60 s Trab','60 s jog'),.2],[3,2,T('3 min Trab','3 min jog'),.5]][v]]}
     else if(d<=25){[[len,n,rest,restKm]]=[sharp?[2,2,T('1 km Trab','1 km jog'),1]:[[c.exp>=2?4:3,Math.min(2+Math.floor(j/2),3),T('1 km Trab','1 km jog'),1],[2,Math.min(4+Math.floor(j/2),5),T('90 s Trab','90 s jog'),.3],[c.exp>=2?5:4,2,T('1 km Trab','1 km jog'),1]][v]]}
@@ -286,7 +293,7 @@ const W={
     if(c.pc.RPsrc==='gedeckelt')notes.push(T('Deine Wunschzeit liegt deutlich über der aktuellen Form. Trainiert wird darum etwas langsamer. Verbesserst du dich, zieht das Tempo automatisch nach.','Your target time is well beyond your current form, so training is a bit slower. As you improve, the pace follows automatically.'));
     return mk(c,{type:'rp',title:sharp?T('Renntempo-Schärfung','Race-pace sharpener'):T('Renntempo-Intervalle','Race-pace intervals'),km:2.5+n*len+(n-1)*restKm+2,zone:z,hr:d<=43?hrRP(c):null,pace:band(RP,.01),interval:true,quality:true,track:true,reps:n,
       structure:[T('2.5 km einlaufen','2.5 km warm-up'),line||T(`${n} × ${fk(len)} km im Renntempo ${pace(RP)}`,`${n} × ${fk(len)} km at race pace ${pace(RP)}`),T(`Trabpause: ${rest}`,`Jog recovery: ${rest}`),T(`Puls in den Belastungen ${Z}`,`Heart rate in the work phases ${Z}`),T('2 km auslaufen','2 km cool-down')],note:notes.join(' ')})},
-  mpace(c,j){const mar=c.d>25&&c.d<=43,P=mar?c.pc.RP:c.pc.M,Z=mar?hzRP(c):hz(c,'Z3'),v=vix(c,'m')%4;let m=Math.max(6,Math.min(8+2*j,c.exp>=3?14:c.exp>=2?12:10,Math.floor(capK(c,.2,8)))),st,t=T('Marathontempo-Lauf','Marathon-pace run'),rk=0;
+  mpace(c,j){const mar=c.d>25&&c.d<=43,P=mar?c.pc.RP:c.pc.M,Z=mar?hzRP(c):hz(c,'Z3'),v=vpick(c,'m',4);let m=Math.max(6,Math.min(8+2*j,c.exp>=3?14:c.exp>=2?12:10,Math.floor(capK(c,.2,8)))),st,t=T('Marathontempo-Lauf','Marathon-pace run'),rk=0;
     if(v===0||m<9)st=[T(`${m} km am Stück im Marathontempo ${pace(P)}`,`${m} km continuously at marathon pace ${pace(P)}`)];
     else if(v===1){const h=Math.round(m/2);st=[T(`2 × ${h} km im Marathontempo ${pace(P)}`,`2 × ${h} km at marathon pace ${pace(P)}`),T('Dazwischen 1 km locker','1 km easy in between')];rk=1;m=h*2}
     else if(v===2){const k=Math.min(5,Math.round(m/2));t=T('Marathontempo-Wechsel','Marathon-pace alternations');st=[T(`${k} × 2 km im Marathontempo ${pace(P)}`,`${k} × 2 km at marathon pace ${pace(P)}`),T('Dazwischen je 1 km locker (nicht stehen bleiben)','1 km easy in between each (keep moving)')];rk=k-1;m=k*2}
@@ -414,6 +421,13 @@ const rpWay=c=>T(`Auf dem Weg zum Zieltempo ${pace(c.pc.RPgoal)}: Das Renntempo 
 const jogS=s=>s>=60?(s%60?`${Math.floor(s/60)}:${pad(s%60)} min`:`${s/60} min`):`${s} s`;
 const hrRP=c=>MPB(c.d).hr.map(x=>Math.round(x*c.hm)),hzRP=c=>{const h=hrRP(c);return`♥ ${h[0]}–${h[1]}`};
 const vix=(c,k)=>(c.wi||0)+{f:0,h:1,t:2,c:3,v:1,r:0,m:2}[k];
+const VSEQ={};
+// long runs: length in waves (not three times the same) and changing forms
+const LWAVE=[1,1.1,.88,1.14,.94,1.06];
+const LFORMS=(exp,race)=>exp===0?['gen','time','hilly']:race?['plain','surge','hilly','time','progz']:['gen','time','surge','hilly','progz'];
+function vpick(c,k,n){const w=Math.max(0,(c.wi||0)+{f:0,h:1,t:2,c:3,v:1,r:0,m:2,L:0}[k]),key=k+n,win=Math.min(6,n-1);const A=VSEQ[key]||(VSEQ[key]=[]);
+  let s=(k.charCodeAt(0)*977+n*131)>>>0;const rnd=x=>{x=Math.imul(x^x>>>15,0x2c1b3c6d);x=Math.imul(x^x>>>12,0x297a2d39);return((x^x>>>15)>>>0)/4294967296};
+  for(let i=A.length;i<=w;i++){const used=A.slice(Math.max(0,i-win)),fr=[...Array(n).keys()].filter(v=>!used.includes(v));A.push(fr[Math.floor(rnd(s+i*7919)*fr.length)])}return A[w]}
 // fuelling practice in long runs: race distance and duration decide how much (practise exactly what you will take in the race)
 function fuelLine(c,km){const dur=km*mid2(c.pc.E)/60;
   if(c.d>25&&dur>=75)return T('Verpflegung üben: ab 40 min alle 25–30 min ein Gel (ca. 25 g Kohlenhydrate) mit Wasser, gleiches Produkt wie am Renntag','Practise fuelling: from 40 min a gel (about 25 g carbohydrate) with water every 25–30 min, same product as on race day');
@@ -537,11 +551,12 @@ function makeWeek(c,i,ph,j,rec,km){c.wi=i;c.wkKm=km;
   else if(ph==='build'&&d>12&&d<=25&&p.exp>=1&&j%2===1)lv='progress';
   else if(ph==='peak'&&d>25&&d<=43)lv=j%2===0?'mlong':'plain';
   else if(ph==='build'&&d>25&&d<=43&&j%2===1)lv='progress';
+  if(lv==='plain'&&(ph==='base'||ph==='build'&&d<=25)&&!rec)lv=LFORMS(p.exp,true)[vpick(c,'L',LFORMS(p.exp,true).length)];
   if(rec&&lv!=='ultra')lv='plain';
   if(runwalk)lv='runwalk';
   const share={1:.7,2:.48,3:.38,4:.33,5:.30,6:.27,7:.25}[days];
   const cap=longMaxKm(d,p.exp,mid2(c.pc.E));
-  let longKm=Math.max(5,Math.min(cap,km*share));
+  let longKm=Math.max(5,Math.min(cap,km*share*(ph==='base'&&!rec?LWAVE[(c.wi||0)%LWAVE.length]:1)));
   if(p.longest&&ph!=='taper')longKm=Math.max(longKm,Math.min(cap,p.longest*(rec?.75:.9)));
   if(d>30&&!rec&&(ph==='build'||ph==='peak'))longKm=Math.max(longKm,cap*(ph==='peak'?1:Math.min(.9,.72+.04*j)));
   // the long run grows step by step (at most +12 % or +2.5 km per week), even when the target for the phase is higher
@@ -602,7 +617,9 @@ function makeGenWeek(c,i,j,rec,km,mode){c.wi=i;c.wkKm=km;
   const amb=hold&&p.exp>=2;
   const mt=(keep||hold)&&!runwalk;let longKm=Math.max(5,Math.min(km*(mt?.35:.3),(hold&&!amb?75:90)*60/ep,tbl(LONGCAP,Math.min(c.d,21.1),p.exp)));
   if(p.longest&&c.d>=21)longKm=Math.max(longKm,Math.min(longMaxKm(c.d,p.exp,ep),p.longest*(rec?.7:.85)));
-  arr[ld]=(!hold||amb||j%2===0)?W.long(c,longKm,runwalk?'runwalk':'gen',rws):W.fun(c,j+3,longKm*.8);
+  if(!rec)longKm=Math.max(5,Math.min(longKm*LWAVE[(c.wi||0)%LWAVE.length],Math.max(longKm,tbl(LONGCAP,Math.min(c.d,21.1),p.exp))));
+  const lf=runwalk?'runwalk':LFORMS(p.exp)[vpick(c,'L',LFORMS(p.exp).length)];
+  arr[ld]=(!hold||amb||j%2===0)?W.long(c,longKm,lf,rws):W.fun(c,j+3,longKm*.8);
   if(!rec)c.prevLong=Math.max(c.prevLong||0,arr[ld].km);
   if(qa!=null)arr[qa]=runwalk?W.easy(c,km*.2,{runwalk:rws}):(keep||amb)&&!rec&&!c.trans?(p.exp===0?W.fartlek(c,0,true):[W.fartlek(c,1,true),W.hills(c,1),W.tempo(c,Math.min(j%6,3),true)][j%3]):(hold||rec||c.trans||p.exp===0)?W.fun(c,j,km*.2):(j%2?W.fartlek(c,Math.min(j,2),true):W.hills(c,Math.min(j,2)));
   /* no fixed cross-training days: rest or cross-training comes only as a reaction to high load (loadGuard) */
@@ -660,5 +677,5 @@ function regenerate(){
   const cur=monday(today()),np=buildPlan(S);
   const old=(S.plan.weeks||[]).filter(w=>w.monday<cur&&w.monday>=S.plan.startMonday);
   S.plan.weeks=[...old,...np.filter(w=>w.monday>=cur||!old.find(o=>o.monday===w.monday))].sort((a,b)=>a.monday<b.monday?-1:1);
-  applySwaps();applyPause();
+  applySwaps();applyDrops();applyPause();
 }

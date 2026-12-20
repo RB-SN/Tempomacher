@@ -46,6 +46,7 @@ function todayTile(){wxLoad();
     <span class="tl"><span>${T('Heute','Today')} · ${fdate(t)}</span>${!rest&&!log&&s.type!=='alt'?`<span>${ZONES[s.zone]?ZONES[s.zone].n:''}</span>`:''}</span>
     <span class="tm"><span class="tt">${skipped?T('Nicht durchgeführt','Skipped'):s&&s.pause?esc(s.title):rest?T('Ruhetag','Rest day'):esc(s.title)}</span>${!rest?`<span class="tk">${sessAmt(s,log)}</span>`:`<span class="restshoe">${ICONS.train}</span>`}</span>
     <span class="tp">${!rest&&!log&&s.type!=='alt'?zonePill(s.zone)+capPill(s):''}${rest?`<span class="hint">${s&&s.pause?T('Gute Besserung bzw. schöne Zeit. Der Plan wartet.','Get well soon or enjoy. The plan will wait.'):T('Erholung gehört zum Training.','Recovery is part of training.')}</span>`:''}</span>${hero?segBar(s):''}
+    ${hero&&focusPoint(t,s)?`<span class="tfocus"><b>${T('Fokus','Focus')}</b> ${esc(focusPoint(t,s))}</span>`:''}
     ${hero?`<span class="cta">${T('Los geht’s','Let’s go')}<small>${T('Details & erfassen','Details & log')}</small></span>`:''}
     ${!rest&&!log?wxLine(s):''}${tmwLine()}</button>`;
 }

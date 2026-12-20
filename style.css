@@ -772,3 +772,6 @@ nav.tabs button[aria-current="page"] svg{background:var(--hot-soft)}
 .srin{width:100%;min-width:0;box-sizing:border-box;border:1px solid transparent;background:transparent;color:inherit;font:inherit;padding:5px 4px;border-radius:6px}
 .srin:focus{border-color:var(--hot);background:var(--surface);outline:none}
 .pill.warn{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.focus{margin:10px 0 2px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--accent,#FF5E4B);font-size:14.5px;line-height:1.45}.focus b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.tfocus{display:block;margin:10px 0 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.14);font-size:13.5px;line-height:1.4;text-align:left}.tfocus b{margin-right:4px}
+.struct .pm{display:block;font-size:13px;color:var(--ink-2,#6b6b6b);margin-top:2px}.struct .pm.main{color:inherit;font-weight:600}

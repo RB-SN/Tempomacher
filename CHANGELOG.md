@@ -1,5 +1,21 @@
 # Versionsverlauf
 
+## 4.6.0 – Dezember 2026 · Fokus und klare Vorgaben
+
+- **Fokus heute:** Jede Einheit hat einen persönlichen Fokuspunkt aus deinen letzten 4 Wochen, z. B. «Puls unter 149 halten: in 3 der letzten 4 lockeren Läufe lagst du darüber», «Gleichmässiger starten: die letzte Wiederholung war 8 s/km langsamer» oder «Deine Grundlage trägt: ab km 10 trinken». Auf der Startseite und in der Einheit.
+- **Vorgaben pro Abschnitt:** Einlaufen, Hauptteil und Auslaufen zeigen je Pace und Puls (Ein- und Auslaufen locker mit Pulsobergrenze, der Hauptteil mit Zielpace und Pulsbereich).
+- **Pace und Puls passen zusammen:** Die 2-Wochen-Auswertung vergleicht neu auch die lockeren Läufe der letzten 4 Wochen. Bist du bei lockerem Puls klar schneller als die Vorgabe (mindestens 4 flache Läufe, zwei Drittel davon), steigt der Leistungsindex um 0.5; ist der Puls über der Grundlagenzone, obwohl du langsamer als die Vorgabe läufst, werden die Paces langsamer.
+
+## 4.5.0 – Dezember 2026 · Mehr Reiz, ehrlichere Analyse
+
+- **Schwelle ehrlicher:** Für die gemessene Schwelle zählen nur Einheiten mit mindestens 15 Minuten an der Schwelle, jeder Block mindestens 5 Minuten. 4 × 2 min oder 1000-m-Wiederholungen verfälschen die Schwelle nicht mehr.
+- **Decoupling genauer:** Die Runde in der Mitte wird anteilig auf beide Hälften verteilt, ein kurzer Schlussspurt zählt nicht mehr.
+- **Testlauf in der Erhaltung:** höchstens alle 8 Wochen (auch ab dem letzten Test oder Rennen gezählt). Zeigen deine Schwellenläufe die Form schon, entfällt er («Formcheck ohne Test»).
+- **Neue Einheiten:** Zeit-Pyramide 2 × 1-2-3-2-1 min, 30/30 nach Billat, Cut-down 1000 m, 800er-Serien, Over-Under an der Schwelle, Schwellen-Cut-down. Die 1000-m-Schwellenintervalle sind durch Over-Under ersetzt.
+- **Spezifische Phase fordernder:** jede harte Einheit eine Stufe weiter, ausser beim Coach-Stil «vorsichtig».
+- **Erschöpft:** neue Auswahl im Tagesgefühl. Müde: heute locker, die nächste harte Einheit eine Wiederholung kürzer. Erschöpft oder zweimal müde: 2 Tage ohne Intensität, langer Lauf kürzer.
+- **«Warum heute?»** entfällt für Erfahrene, Ambitionierte und in der ausführlichen Ansicht.
+
 ## 4.4.0 – Dezember 2026 · Screenshots zuverlässig lesen
 
 - **Spaltengenau:** Die App liest jetzt die Position jeder Zahl und ordnet sie der Spalte zu, unter deren Überschrift sie steht. Garmin: Ø Pace statt SAP, Ø Puls statt Max. Puls; Strava: Tempo, Anstieg und HF der Zwischenzeiten. Übersichten: jeder Wert gehört zum Label direkt darüber, darunter oder daneben.

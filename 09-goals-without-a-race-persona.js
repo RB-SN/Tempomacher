@@ -65,7 +65,15 @@ function buildFitPlan(st,from,keepOnly,after){
   const pat=trainDays(p),ld=longDayOf(p),cand=qualityDays(pat,ld,1).concat(pat.filter(x=>x!==ld));
   const putTest=w=>{const di=cand.find(x=>w.days[x]&&w.days[x].type!=='race');if(di!=null)w.days[di]=W.test(c,p.exp===0||rwAt(c,Math.round(daysBetween(st.plan.startMonday,w.monday)/7))!=null?3:5)};
   if(!p.ref&&!p.lab&&!keepOnly){const tw=weeks.find((w,k)=>k>=(p.exp===0?5:3)&&w.monday>=cur&&!w.recovery);if(tw)putTest(tw)}
-  let kc=0;weeks.forEach(w=>{if(w.genMode==='keep'&&!w.recovery){kc++;if(kc%8===4&&w.monday>=cur)putTest(w)}});addStrength(weeks,p);
+  // maintenance: at most one form check every 8 weeks (also counted from the last test or race done); a «silent test» replaces it
+  // when recent threshold sessions (≥ 15 min in blocks ≥ 5 min) already show the current form
+  let lastT=null;if(st===S){try{const L=allRuns().filter(l=>l.done&&['test','race'].includes(logType(l))).map(l=>l.date).sort();lastT=L.length?L[L.length-1]:null}catch(e){}}
+  weeks.forEach(w=>{if(w.days.some(s=>s&&s.type==='test'))lastT=w.monday});
+  const silent=()=>{if(st!==S)return false;try{return thrSamples(42).filter(s=>s.near&&s.hard).length>=2}catch(e){return false}};
+  let kc=0;weeks.forEach(w=>{if(w.genMode==='keep'&&!w.recovery){kc++;if(kc>=4&&w.monday>=cur&&(!lastT||daysBetween(lastT,w.monday)>=56)){
+    if(w.monday<addD(cur,21)&&silent()){w.silentTest=true;lastT=w.monday;return}
+    putTest(w);if(w.days.some(s=>s&&s.type==='test'))lastT=w.monday}}});
+  weeks.forEach(w=>{if(w.silentTest&&w.why)w.why+=T(' <b>Formcheck ohne Test:</b> Deine Schwellenläufe der letzten Wochen zeigen die aktuelle Form, darum entfällt der 5-km-Test.',' <b>Form check without a test:</b> your threshold sessions of the last weeks show your current form, so the 5 km test is skipped.')});addStrength(weeks,p);
   weeks.forEach(w=>w.km=r05(w.days.reduce((a,s)=>a+(s&&s.type!=='rest'&&s.type!=='race'&&!s.optional?s.km:0),0)));
   return weeks;
 }

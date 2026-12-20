@@ -183,7 +183,8 @@ Profile ohne Online-Speicher liegen nur im Browser des Geräts. Wenn du Browserd
 
 ## Wie geht's dir? Krank, erkältet, müde
 
-- In der Übersicht unter der heutigen Einheit: **Gut · Müde · Erkältet · Krank · Schmerzen** antippen.
+- In der Übersicht unter der heutigen Einheit: **Gut · Müde · Erschöpft · Erkältet · Krank · Schmerzen** antippen.
+- **Müde:** heute locker, die nächste harte Einheit eine Wiederholung kürzer. **Erschöpft** (oder zweimal müde in 3 Tagen): heute nur Regeneration, 2 Tage ohne Intensität.
 - **Erkältet** (nur Hals und Nase, kein Fieber): nur locker, höchstens 40 min. **Krank** (Fieber, Gliederschmerzen, Magen-Darm): Ruhe. Der Plan passt die ganze Woche an.
 - Jeden Tag fragt die App «Noch erkältet?». Bist du wieder fit, tippe **«Wieder gut»**. Danach folgen lockere Tage; die erste harte Einheit kommt erst nach zwei beschwerdefreien Läufen.
 

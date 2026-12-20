@@ -362,7 +362,7 @@ Paces von Dauerläufen werden nur bei hügeligen Läufen höhenbereinigt: gezäh
 Begrenzt wird es durch die Trainingstage (pro Tag 40–75 min je nach Erfahrung). Daraus ergibt sich mit der lockeren Pace der Ziel-Umfang in km.
 
 - **Aufbau:** Start beim aktuellen Umfang, höchstens +8 % pro Woche (+6 % ohne Erfahrung oder ab 50), jede 4. bzw. 3. Woche −20 %. Rund 80 % locker, eine spielerische Tempoeinheit (Fahrtspiel, Hügel). Ohne Referenzzeit nach 4–6 Wochen ein Testlauf.
-- **Erhalt:** Die Ausdauer bleibt erhalten, wenn Häufigkeit und Intensität bleiben, auch wenn der Umfang etwas sinkt (Hickson et al.; Bosquet et al. 2013). Darum 3-Wochen-Zyklen (2 normale Wochen, 1 Woche −25 %), jede Woche eine intensive Einheit im Wechsel Fahrtspiel, Hügel und kurzer Tempodauerlauf, alle 8 Wochen ein Formcheck (Testlauf), der die Zonen aktualisiert.
+- **Erhalt:** Die Ausdauer bleibt erhalten, wenn Häufigkeit und Intensität bleiben, auch wenn der Umfang etwas sinkt (Hickson et al.; Bosquet et al. 2013). Darum 3-Wochen-Zyklen (2 normale Wochen, 1 Woche −25 %), jede Woche eine intensive Einheit im Wechsel Fahrtspiel, Hügel und kurzer Tempodauerlauf, höchstens alle 8 Wochen ein Formcheck (Testlauf), der die Zonen aktualisiert, gezählt auch ab dem letzten Test oder Rennen. **Stiller Test:** Zeigen mindestens zwei gültige Schwelleneinheiten der letzten 6 Wochen die aktuelle Form, entfällt der Testlauf.
 - Der Plan reicht rollend etwa 12 Wochen in die Zukunft und wird alle zwei Wochen ausgewertet wie jeder andere Plan.
 
 **Ø Pace der normalen Läufe.** Ohne Referenzzeit schätzt Tempomacher den Leistungsindex so, dass diese Pace etwa 72 % der VO₂max entspricht (übliches Tempo von Freizeitläufen). Der erste Test- oder Formcheck-Lauf ersetzt die Schätzung.
@@ -400,7 +400,7 @@ Bei Hitze steigt der Puls bei gleichem Tempo. Mit «Heiss» im Check-in setzt di
 
 **Bezugspuls:** aus dem Laktattest (Mitte der Zone 4), sonst der Schwellenpuls deiner Pulsuhr (Profil), sonst der Median des Block-Pulses deiner eigenen Schwelleneinheiten. Ein Laktattest älter als 120 Tage tritt hinter einen neueren Uhrwert zurück. Schwelle ≈ Tempo, das etwa 60 Minuten haltbar ist. Keine Schätzung aus Formeln: Schon wenige Schläge Fehler würden das Tempo stark verfälschen.
 
-**Gemessene Schwelle:** Tempodauerläufe und Schwellenintervalle der letzten 6 Wochen mit Block-Pace (bzw. Belastungen), Anstrengung höchstens 8/10. Wie bei Pulsuhren (Garmin/Firstbeat: mindestens 20 Minuten nahe der Schwelle) zählen Belastungen ab 20 Minuten; nur wenn es keine gibt, solche ab 8 Minuten (als Annäherung gekennzeichnet). Ohne Einheit, aber mit Uhrwert inkl. Tempo: Schwelle = Wert der Uhr. Uhren schätzen das Tempo eher vorsichtig (Studie Fenix 7: rund 12 % langsamer als Feldtest, Puls nur 1.7 % daneben), darum dient nur ihr Puls als Bezug. Kleine Pulsunterschiede zum Bezugspuls (bis 6 Schläge) werden über die Pulsreserve ausgeglichen, höchstens ±3 %; grössere bleiben unverändert. Angezeigt wird der Median der letzten 3; Trend ab 3 Einheiten über mindestens 3 Wochen (Median der ersten gegenüber den letzten).
+**Gemessene Schwelle:** Tempodauerläufe und Schwellenintervalle der letzten 6 Wochen mit Block-Pace (bzw. Belastungen), Anstrengung höchstens 8/10. Wie bei Pulsuhren (Garmin/Firstbeat: mindestens 20 Minuten nahe der Schwelle) zählen nur Einheiten mit mindestens 15 Minuten an der Schwelle in Blöcken von je mindestens 5 Minuten (Median der Wiederholungen); kurze Wiederholungen wie 4 × 2 min oder 1000-m-Intervalle sind VO₂max-Reize und verfälschen die Schwelle. Einheiten ab 20 Minuten werden bevorzugt, 15–19 Minuten nur, wenn es keine längeren gibt (als Annäherung gekennzeichnet). Ohne Einheit, aber mit Uhrwert inkl. Tempo: Schwelle = Wert der Uhr. Uhren schätzen das Tempo eher vorsichtig (Studie Fenix 7: rund 12 % langsamer als Feldtest, Puls nur 1.7 % daneben), darum dient nur ihr Puls als Bezug. Kleine Pulsunterschiede zum Bezugspuls (bis 6 Schläge) werden über die Pulsreserve ausgeglichen, höchstens ±3 %; grössere bleiben unverändert. Angezeigt wird der Median der letzten 3; Trend ab 3 Einheiten über mindestens 3 Wochen (Median der ersten gegenüber den letzten).
 
 **Laktattest:** hat Vorrang (Schwelle = Pace der Zone 4, Leistungsindex aus dem Test, kein Lernen aus Training). Älter als 120 Tage: Die Trainingswerte gelten als Schwelle, der Index lernt wieder mit; der Test erscheint als Vergleich.
 
@@ -609,3 +609,25 @@ Stabilität → Kraftausdauer → Maximalkraft → Sprungkraft, alle 4 Wochen ei
 Begründung: Ab diesem Niveau entscheidet die Tempohärte an der Schwelle über die zweite Rennhälfte, nicht die Grundausdauer. Hobbyläufer profitieren dagegen am meisten von Regelmässigkeit und lockerem Umfang, dort bleibt die Intensität bewusst tiefer.
 
 **5 und 10 km (ab 3.1.1):** Die Stufen gelten auch hier (Stufe 1 etwa ab 10 km unter 42 min, Stufe 2 unter 38:30). Zusätzlich zur Schwelle wird das Intervalltempo dosiert (bis ~7–8 % der Woche pro Einheit). In der spezifischen Phase steht jede Woche eine VO₂max-Einheit neben dem Renntempo, weil das 10-km-Renntempo knapp unter der VO₂max liegt.
+
+## Müdigkeit und Erschöpfung (ab 4.5.0)
+
+- **Müde** (heute): Eine harte Einheit von heute wird locker. Harte Einheiten in den nächsten 2 Tagen werden zur leichteren Variante mit gleichem Reiz (eine Wiederholung bzw. eine Serie weniger, gleiche Pace).
+- **Erschöpft**, oder zweimal «Müde» innerhalb von 3 Tagen: heute nur Regeneration (höchstens 40 min) oder frei, die nächsten 2 Tage ohne Intensität, der lange Lauf 25 % kürzer und ganz locker.
+
+## Intervallformen (ab 4.5.0)
+
+VO₂max: 1000 m, 800 m, 1200 m, 3 min, Pyramide in Metern, 400er-Serien, **Zeit-Pyramide 1-2-3-2-1 min** (1–2 Runden, Trabpause halb so lang), **30/30 nach Billat** (2–3 × 8–10 × 30 s), **Cut-down 1000 m** (jede Wiederholung schneller, von I+6 s bis I−6 s), **800er-Serien** (2–3 × 3 × 800 m). Schwelle: 1.6 km, 2 km, 3 km, 6 min, Schwellen-Pyramide in km, **Over-Under** (6-min-Blöcke: 2 min knapp unter, 1 min knapp über der Schwelle), **Schwellen-Cut-down** 3 × 1.6–2 km. In der spezifischen Phase (Peak) ist jede harte Einheit eine Progressionsstufe weiter und hat 12 % mehr Spielraum, ausser beim Coach-Stil «vorsichtig».
+
+## Decoupling-Berechnung (ab 4.5.0)
+
+Die ersten 10 Minuten zählen nicht. Ein kurzer Schlussspurt (unter 4 min und mehr als 5 % schneller als der Median) wird weggelassen. Der Rest wird nach Zeit halbiert; die Runde über der Mitte wird anteilig auf beide Hälften verteilt. Verglichen wird Tempo (bzw. steigungsbereinigtes Tempo) pro Puls der beiden Hälften.
+
+## Fokuspunkt (ab 4.6.0)
+
+Pro Einheit ein Hinweis aus den letzten 4 Wochen. Locker: Puls über der Grundlagenzone in mindestens 2 der letzten 4 lockeren Läufe → Pulsgrenze; sonst Pace schneller als die Lockerzone → Tempobremse; sonst Anstrengung ≥ 6/10 → ruhiger Start; sonst Lob und Technik. Lang: Decoupling > 5 % → ruhigere erste Hälfte, < 3 % → Verpflegung. Intervalle und Tempo: letzte gleichartige Einheit – Wiederholungen > 3 % langsamer bzw. schneller geworden → gleichmässig/kontrolliert starten; Ø schneller als Vorgabe (> 3 %) → Tempobremse; Puls über der Zone → Pulsgrenze; Anstrengung ≥ 9/10 → erste Wiederholung langsamer.
+
+## Pace-Puls-Abgleich (ab 4.6.0)
+
+Bei der 2-Wochen-Auswertung: flache lockere und lange Läufe der letzten 4 Wochen (mindestens 4). Zwei Drittel klar schneller als die Lockerzone (> 2 %) bei Puls in der Grundlagenzone → Leistungsindex +0.5. Zwei Drittel langsamer als die Lockerzone (> 2 %) bei Puls über der Zone → −0.5. Die gemessene Schwelle hat Vorrang; bei Warnzeichen (Müdigkeit, Schmerzen) gibt es keine Erhöhung.
+

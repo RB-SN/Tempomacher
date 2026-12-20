@@ -47,9 +47,15 @@ function shotLaps(lines){const laps=[];let H=null,miss=0;
 // aerobic decoupling (Friel): speed per heart beat, first against second half, after a 10-minute warm-up.
 // Rows {t s, d km, hr, g = grade-adjusted pace s/km (Garmin SAP/GAP) or null}. Hills: with g it is grade-adjusted; without g and more than
 // 12 m climb per km it is not rated. A clearly faster second half (progression, fast finish) is not rated either: the ratio would flatter it.
-function decFrom(R,gainKm){R=R.filter(r=>r.hr&&r.t>0&&r.d>0);let acc=0;const U=R.filter(r=>{acc+=r.t;return acc>600});if(U.length<6)return null;
+function decFrom(R,gainKm){R=R.filter(r=>r.hr&&r.t>0&&r.d>0);let acc=0;const U=R.filter(r=>{acc+=r.t;return acc>600});
+  // a short final sprint (under 4 min, more than 5 % faster than the run's median) is no steady running: leave it out
+  {const pm=U.map(r=>r.t/r.d).sort((a,b)=>a-b)[Math.floor(U.length/2)];while(U.length>6){const z=U[U.length-1];if(z.t<240&&z.t/z.d<pm*.95)U.pop();else break}}
+  if(U.length<6)return null;
   const useG=U.every(r=>r.g>120&&r.g<900);if(!useG&&gainKm!=null&&gainKm>12)return{dec:null,why:'hilly'};
-  const tot=U.reduce((x,r)=>x+r.t,0);let run=0;const H1=[],H2=[];U.forEach(r=>{(run+r.t/2<tot/2?H1:H2).push(r);run+=r.t});if(H1.length<3||H2.length<3)return null;
+  const tot=U.reduce((x,r)=>x+r.t,0);let run=0;const H1=[],H2=[];
+  // halves by time; the lap across the middle is split pro rata (same pace and heart rate in both parts)
+  U.forEach(r=>{const a=run,b=run+r.t,m=tot/2;if(b<=m)H1.push(r);else if(a>=m)H2.push(r);else{const f=(m-a)/r.t;H1.push({...r,t:r.t*f,d:r.d*f});H2.push({...r,t:r.t*(1-f),d:r.d*(1-f)})}run=b});
+  if(H1.length<3||H2.length<3)return null;
   const sp=a=>a.reduce((x,r)=>x+r.d,0)*1000/a.reduce((x,r)=>x+(useG?r.g*r.d:r.t),0),hr=a=>a.reduce((x,r)=>x+r.hr*r.t,0)/a.reduce((x,r)=>x+r.t,0);
   const s1=sp(H1),s2=sp(H2),ch=s2/s1-1;
   if(ch>.04){// progression: rate the longest steady part instead (≥ 30 min, every piece within ±3 % of its median pace; ±6 % for 1-minute pieces)

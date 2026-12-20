@@ -27,7 +27,11 @@ const EFF_BASE=new Set(['easy','long','recovery']),EFF_THR=new Set(['tempo','cru
 function effGroup(l){if(!l||(l.s&&l.s.type==='alt')||l.kind==='alt'||l.sport)return null;const ty=logType(l);return EFF_BASE.has(ty)?'base':EFF_THR.has(ty)?'thr':EFF_MP.has(ty)?'mp':null}
 // are pace and heart rate those of the block? intervals: work phases; race-pace test: test section; tempo/marathon pace: imported block or entered as block (from 3.2.1)
 const blkData=l=>isIv(l)||logType(l)==='mptest'||!!(l.blk||l.wsec||(l.impSum&&l.impSum.iv));
-function effBlk(l){const g=effGroup(l);if((g!=='thr'&&g!=='mp')||!l.done||!l.pace||!l.hr||!blkData(l))return null;
+// threshold counts only with at least 15 min at threshold in blocks of at least 5 min each (4 × 2 min is VO₂max work, not threshold)
+function thrRepSec(l){const v=l.impSum&&l.impSum.iv;if(v&&v.reps&&v.reps.length){const t=v.reps.map(r=>r.t).filter(x=>x>0).sort((a,b)=>a-b);if(t.length)return t[Math.floor(t.length/2)]}
+  const w=logWork(l);if(!w)return null;const n=(v&&v.n)||l.reps||(l.interval?(l.s&&l.s.reps):1)||null;return n?w/n:null}
+function thrOk(l){const w=logWork(l);if(!w||w<900)return false;const r=thrRepSec(l);return r!=null&&r>=290}
+function effBlk(l){const g=effGroup(l);if((g!=='thr'&&g!=='mp')||!l.done||!l.pace||!l.hr||!blkData(l)||(g==='thr'&&!thrOk(l)))return null;
   const p=S.profile,mx=hrMax(p),rs=hrRest(p);if(l.hr<=rs+5||l.hr>mx)return null;return 3600/l.pace/((l.hr-rs)/(mx-rs))}
 const effAny=l=>effOf(l)||effBlk(l);
 const effName=g=>g==='thr'?T('Schwellen-Effizienz','Threshold efficiency'):g==='mp'?T('Marathontempo-Effizienz','Marathon-pace efficiency'):T('Effizienz','Efficiency');

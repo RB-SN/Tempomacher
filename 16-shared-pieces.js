@@ -22,7 +22,10 @@ function sessionChips(s){
   return`<div class="chips">${s.type==='alt'?'<span class="pill">Freiwillig</span>':zonePill(s.zone)}${s.pace?`<span class="pill n">${fmtPace(s.pace[0])}–${fmtPace(s.pace[1])} /km</span>`:''}${s.type!=='alt'?capPill(s):''}${s.interval?'<span class="pill">Intervall</span>':''}</div>`;
 }
 // «Why today?»: what the session is for and why it sits on this day of the week
-function whyToday(date,s){if(!s||s.type==='rest')return'';const w=planWeek(date),i=dow(date),prev=planSession(addD(date,-1)),next=planSession(addD(date,1)),hard=isHard,ty=s.type,title=s.title||'';
+function whyToday(date,s){if(!s||s.type==='rest')return'';
+  // experienced and ambitious runners (and the detailed view) know why: no «Why today?» box
+  {const c=ctxFor(S);if(detailOn()||c.amb||(S.profile.exp||0)>=2)return''}
+  const w=planWeek(date),i=dow(date),prev=planSession(addD(date,-1)),next=planSession(addD(date,1)),hard=isHard,ty=s.type,title=s.title||'';
   const P={easy:T('Grundlage: Hier wächst die Ausdauer, und du erholst dich trotzdem für die nächste harte Einheit.','Base: endurance grows here, and you still recover for the next hard session.'),
     recovery:T('Erholung: lockere Bewegung fördert die Durchblutung nach einer harten Einheit.','Recovery: easy movement boosts blood flow after a hard session.'),
     long:/Endbeschleunigung|Renntempo|Marathontempo|fast finish|race pace|marathon pace/i.test(title)?T('Ausdauer für die Renndistanz und Renntempo auf müden Beinen, genau wie im Rennen.','Endurance for the race distance and race pace on tired legs, just like in the race.'):T('Ausdauer für die Renndistanz: Fettstoffwechsel, Muskeln, Sehnen und Kopf gewöhnen sich an die Dauer.','Endurance for the race distance: fat metabolism, muscles, tendons and mind adapt to the duration.'),
@@ -53,8 +56,8 @@ function sessCard(date,s,label){
     <div class="sess-b"><p class="note" style="margin:0">Erholung ist Training: in den Pausen passt sich der Körper an. Gut schlafen, genug essen, eventuell 10 min Mobilisation.</p></div></div>`;
   return`<div class="sess"><div class="sess-top" style="${zc}">${s.type!=='rest'?trailSVG(5,5,'rgba(255,255,255,.13)','none').replace('class="trail"','class="sessprints"'):''}${s.type==='alt'||s.type==='race'?`<span class="sess-tag">${s.type==='alt'?'Alternativ':'Wettkampf'}</span>`:''}<div class="sess-k"><div class="label" style="color:var(--band-muted)">${label} · ${fdate(date)}</div>
     <div class="sess-km">${big}<small>${unit}</small></div><div class="sess-t">${esc(s.title)}</div></div></div>
-    <div class="sess-b">${s.tag?`<div class="tagline" style="margin:0 0 8px">${esc(s.tag)}</div>`:''}${sessionChips(s)}${whyToday(date,s)}
-    <ul class="struct">${s.structure.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${capHint(s)?`<p class="caphint">${capHint(s)}</p>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}${addonHTML(s,date)}</div></div>`;
+    <div class="sess-b">${s.tag?`<div class="tagline" style="margin:0 0 8px">${esc(s.tag)}</div>`:''}${sessionChips(s)}${whyToday(date,s)}${focusHTML(date,s)}
+    ${structHTML(s)}${capHint(s)?`<p class="caphint">${capHint(s)}</p>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}${addonHTML(s,date)}</div></div>`;
 }
 function weekLane(mon,title){
   const t=today();

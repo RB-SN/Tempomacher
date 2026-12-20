@@ -2,7 +2,7 @@
    A cold (only above the neck, no fever): easy runs up to 40 min, no intensity. Ill (fever, aching limbs, stomach): rest.
    Afterwards at least as many easy days as you were ill (at least 2); the first hard session only after 2 runs without
    symptoms, and then a gentle tempo run instead of intervals. The plan adapts at once; the app asks every day until you are well. */
-const FEELK=()=>[['ok',T('Gut','Good')],['tired',T('Müde','Tired')],['cold',T('Erkältet','Cold')],['sick',T('Krank','Ill')],['pain',T('Schmerzen','Pain')]];
+const FEELK=()=>[['ok',T('Gut','Good')],['tired',T('Müde','Tired')],['spent',T('Erschöpft','Exhausted')],['cold',T('Erkältet','Cold')],['sick',T('Krank','Ill')],['pain',T('Schmerzen','Pain')]];
 const healthOn=()=>{const H=S.health;return H&&H.kind&&!H.to?H:null};
 const healthOff=()=>{S.health={at:Date.now()}};
 const runsAfter=d=>allRuns().filter(l=>l.done&&l.date>d&&logKm(l)>0&&!(l.s&&l.s.type==='alt'));
@@ -14,7 +14,7 @@ function healthState(date){const H=S.health;if(!H||!H.kind||date<H.from)return n
   if(R0.filter(l=>l.date<date).length<2)return{k:H.kind,phase:'wait',ill,R};
   if(!hardDone)return{k:H.kind,phase:'soft',ill,R};return null}
 function healthAdj(c,s,base,date){if(!s||date<today())return null;const notes=[],tag=o=>({...o,adjusted:true,orig:base.title});
-  if(S.feel&&S.feel[date]==='tired'&&date===today()&&s.quality&&!['race','test'].includes(s.type))return{s:tag(W.easy(c,s.km*.8)),notes:[T('Müde: heute locker statt intensiv, die Intensität holen wir später.','Tired: easy today instead of hard; the intensity comes later.')]};
+  {const r=fatigueAdj(c,s,base,date,tag);if(r)return r}
   const h=healthState(date);if(!h||s.type==='rest')return null;
   if(s.type==='race'){notes.push(h.phase==='ill'?T('Du bist noch krank gemeldet: mit Fieber oder Gliederschmerzen nicht starten. Bei einer leichten Erkältung nur, wenn du dich gut fühlst, und konservativ beginnen.','You are still marked as ill: do not race with fever or aching limbs. With a light cold only if you feel good, and start conservatively.'):T('Nach der Krankheit: konservativ starten, die ersten Kilometer 5–10 s/km langsamer.','After being ill: start conservatively, the first kilometres 5–10 s/km slower.'));return{s,notes}}
   if(h.phase==='ill'){
@@ -29,6 +29,22 @@ function healthAdj(c,s,base,date){if(!s||date<today())return null;const notes=[]
   if(h.phase==='wait')return{s:tag(W.easy(c,Math.max(5,s.km*.85))),notes:[T('Die erste harte Einheit kommt nach zwei Läufen ohne Beschwerden. Bis dahin locker.','The first hard session comes after two runs without symptoms. Easy until then.')]};
   if(h.phase==='soft'&&!['tempo','race','test','mptest'].includes(s.type))return{s:tag(W.tempo(c,0,true)),notes:[T('Erste harte Einheit nach der Krankheit: ein kurzer Tempolauf statt Intervallen. Danach gilt wieder der normale Plan.','First hard session after being ill: a short tempo run instead of intervals. Then the normal plan applies again.')]};
   return null}
+// tired / exhausted: today easy, the next days lighter with the same stimulus. Exhausted (or tired twice within 3 days):
+// two more days without intensity, the long run shorter.
+function fatigueAdj(c,s,base,date,tag){if(!S.feel||s.type==='race'||s.type==='rest'||s.type==='alt')return null;const td=today(),fe=d=>S.feel[d],dd=daysBetween(td,date);if(dd<0||dd>3)return null;
+  const B=[0,1,2].map(k=>addD(td,-k)),sp=B.find(d=>fe(d)==='spent')||(B.filter(d=>fe(d)==='tired').length>=2?B.find(d=>fe(d)==='tired'):null),tiredToday=fe(td)==='tired';
+  if(sp&&daysBetween(sp,date)<=2){const hard=s.quality||['test','mptest'].includes(s.type);
+    if(date===td&&(hard||s.type==='long'||(s.km||0)>8))return{s:tag({...W.recovery(c,Math.min(s.km||5,Math.round(2400/c.pc.E[1]*2)/2)),title:T('Regeneration, höchstens 40 min','Recovery, 40 min at most')}),notes:[T('Erschöpft: heute nur ganz locker oder frei. Die nächsten zwei Tage ohne Intensität.','Exhausted: today only very easy or a day off. The next two days without intensity.')]};
+    if(hard)return{s:tag(W.easy(c,Math.max(5,(s.km||8)*.75))),notes:[T('Nach der Erschöpfung: noch locker. Die harte Einheit kommt, wenn du dich wieder gut fühlst.','After being exhausted: still easy. The hard session comes once you feel good again.')]};
+    if(s.type==='long')return{s:tag(W.long(c,Math.max(6,r05(s.km*.75)),'plain')),notes:[T('Nach der Erschöpfung: der lange Lauf ist kürzer und ganz locker.','After being exhausted: the long run is shorter and fully easy.')]};
+    return null}
+  if(!tiredToday)return null;
+  if(date===td&&s.quality&&!['race','test'].includes(s.type))return{s:tag(W.easy(c,s.km*.8)),notes:[T('Müde: heute locker statt intensiv, die Intensität holen wir später.','Tired: easy today instead of hard; the intensity comes later.')]};
+  if(dd>=1&&dd<=2&&s.quality&&!['race','test','mptest'].includes(s.type)){const L=liteOf(s);if(L)return{s:tag(L),notes:[T('Du warst müde: eine Wiederholung weniger, gleicher Reiz. Fühlst du dich frisch, darfst du die volle Einheit laufen.','You were tired: one repetition less, same stimulus. If you feel fresh, you may run the full session.')]}}
+  return null}
+// a lighter version of a hard session: one repetition (or one set) less, same paces
+function liteOf(s){if(!s.structure)return null;let done=false,cut=0;const st=s.structure.map(x=>{if(done)return x;const m=/^(\d+) × /.exec(x);if(!m||+m[1]<3&&!/\(/.test(x))return x;const n=+m[1];if(n<2)return x;done=true;cut=1/n;return x.replace(/^\d+ × /,`${n-1} × `)});
+  if(!done)return null;const wk=(s.km||8)-4.5;return{...s,structure:st,reps:s.reps?Math.max(1,Math.round(s.reps*(1-cut))):s.reps,km:r05(Math.max(4,(s.km||8)-Math.max(0,wk)*cut))}}
 // tap in the today card
 function feelSet(k){const t=today();S.feel=S.feel||{};Object.keys(S.feel).forEach(d=>{if(d<addD(t,-30))delete S.feel[d]});S.feel[t]=k;const H=S.health;
   if(k==='cold'||k==='sick'||k==='pain'){if(!H||!H.kind||H.to){S.health={kind:k,from:t,to:null,at:Date.now()}}else{H.kind=k==='sick'||H.kind==='sick'&&k!=='pain'?'sick':k;H.at=Date.now()}}

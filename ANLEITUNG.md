@@ -36,12 +36,12 @@ Unter **Profil → Dein Ziel → Ändern** wechselst du zwischen persönlichem Z
 
 ## Die fünf Bereiche
 
-- **Übersicht:** Countdown mit «Auf Kurs?» (Ziel gegenüber Prognose), heutige Einheit, Wochenrückblick (Sonntag bis Dienstag), drei Kennzahlen, die aktuelle Woche und aufklappbare Kacheln (nächste 2 Wochen, Wochenumfang, Anlässe).
+- **Heute** (früher «Übersicht»): die Tageskarte in der Farbe der Einheit (grün locker, gelb Schwelle, violett Intervall, rosa lang, grau Ruhe); mit ‹ › durch die Woche blättern. Auf der Karte: Abschnitte mit Pace und Puls, «Fokus heute». Darunter Countdown mit «Auf Kurs?» (Ziel gegenüber Prognose), heutige Einheit, Wochenrückblick (Sonntag bis Dienstag), drei Kennzahlen, die aktuelle Woche und aufklappbare Kacheln (nächste 2 Wochen, Wochenumfang, Anlässe).
 - **Training:**
   - *Erfassen:* Check-in, heutige Einheit, **Training erfassen**, **Verschieben**, **Nicht durchgeführt**, **Pause einlegen**, offene Einheiten nachtragen.
   - *Trainingsplan:* Phasenbalken mit «du bist hier», aktuelle und kommende Wochen; vergangene Wochen auf Wunsch.
   - *Einträge:* alle erfassten Trainings.
-- **Fortschritt:** «Dein Stand» in Klartext mit Ampel, drei Kennzahlen mit Verlauf (Fitness, Prognose für dein Ziel, Umfang; antippen öffnet die Details), Monatsübersicht, Prognosen und darunter fünf Bereiche zum Aufklappen: Belastung, Ausdauer & Effizienz, Blockbericht, Bestzeiten, Meilensteine.
+- **Analyse** (früher «Fortschritt»): oben die **Kilometer-Mauer** des Jahres (ein Stein pro km, 50 pro Reihe), dann «Dein Stand» in Klartext mit Ampel, drei Kennzahlen mit Verlauf (Fitness, Prognose für dein Ziel, Umfang; antippen öffnet die Details), Monatsübersicht, Prognosen und darunter fünf Bereiche zum Aufklappen: Belastung, Ausdauer & Effizienz, Blockbericht, Bestzeiten, Meilensteine.
 
   **Einfach oder ausführlich:** Einsteiger sehen das Wichtigste ohne Fachbegriffe. Ab Lauferfahrung «Viel» oder einer höheren Leistungsklasse kommen automatisch Decoupling, Trainingsbelastung, Intensitätsverteilung, Monotonie und der Verlauf des Leistungsindex dazu. Umstellen unter Profil → Ansicht (oder unten im Reiter auf «ändern»).
 - **Ziele:** dein Ziel mit «Auf Kurs?», Rennen eintragen und bearbeiten.
@@ -74,11 +74,11 @@ Ein erfasstes Training änderst du mit dem **Stift** und löschst es mit dem **P
 
 ## Monatsübersicht
 
-Im Reiter «Fortschritt» (oder auf der Übersicht über «Diese Woche · Monat ›»): jede Woche eine Zeile, jeder Tag ein Kreis mit Kilometern (gross = weit, Farbe = Art, gestrichelt = geplant). Rechts die Wochensumme. Wischen oder ‹ › wechselt den Monat.
+Im Reiter «Analyse» (oder auf «Heute» über «Diese Woche · Monat ›»): jede Woche eine Zeile, jeder Tag ein Kreis mit Kilometern (gross = weit, Farbe = Art, gestrichelt = geplant). Rechts die Wochensumme. Wischen oder ‹ › wechselt den Monat.
 
 ## Rechner, Wissen und Analysen
 
-Über das Menü (oben rechts) oder im Reiter «Fortschritt»: Rechner für Pace, Zeitumrechnung, Steigung und Wetter, dazu «Wissen» mit kurzen Erklärungen. In der ausführlichen Ansicht im Reiter «Fortschritt» unter «Ausdauer & Effizienz»: Intensitätsverteilung, Monotonie und Pace bei gleichem Puls.
+Über das Menü (oben rechts) oder im Reiter «Analyse»: Rechner für Pace, Zeitumrechnung, Steigung und Wetter, dazu «Wissen» mit kurzen Erklärungen. In der ausführlichen Ansicht im Reiter «Analyse» unter «Ausdauer & Effizienz»: Intensitätsverteilung, Monotonie und Pace bei gleichem Puls.
 
 ## Wetter und Strecke
 
@@ -86,7 +86,7 @@ Mit hinterlegtem Wohnort zeigt die Einheit des Tages das Wetter der nächsten St
 
 ## Morgen-Check und Bereitschaft
 
-Auf der Übersicht: Schlaf, Beine und Schmerzen antippen, optional den Ruhepuls (morgens im Bett gemessen). Die App berechnet daraus eine Bereitschaft von 0 bis 100 und passt die Einheit des Tages an: ab 75 wie geplant, 60–74 eine Wiederholung weniger und Tempo am langsamen Ende, 40–59 locker statt intensiv, darunter sehr locker oder frei. Der Ruhepuls wird mit deinem eigenen Schnitt der letzten 4 Wochen verglichen (ab 4 Messungen). Krank, verletzt oder in den Ferien: «Pause eintragen».
+Auf «Heute»: Schlaf, Beine und Schmerzen antippen, optional den Ruhepuls (morgens im Bett gemessen). Die App berechnet daraus eine Bereitschaft von 0 bis 100 und passt die Einheit des Tages an: ab 75 wie geplant, 60–74 eine Wiederholung weniger und Tempo am langsamen Ende, 40–59 locker statt intensiv, darunter sehr locker oder frei. Der Ruhepuls wird mit deinem eigenen Schnitt der letzten 4 Wochen verglichen (ab 4 Messungen). Krank, verletzt oder in den Ferien: «Pause eintragen».
 
 ## Die nächsten 4 Wochen
 
@@ -94,7 +94,7 @@ Unter «Diese Woche» aufklappen: pro Woche Umfang, Phase und die Schlüsseleinh
 
 ## Fitness, Form und Blockbericht
 
-Im Reiter «Fortschritt» unter «Belastung»: «Fitness & Form» zeigt Fitness (6 Wochen), Ermüdung (7 Tage) und Form, ab heute nach Plan bis zum Renntag. Der «Blockbericht» fasst jeden abgeschlossenen Trainingsblock zusammen: Kilometer, Effizienz, Decoupling, Prognose und was als Nächstes kommt.
+Im Reiter «Analyse» unter «Belastung»: «Fitness & Form» zeigt Fitness (6 Wochen), Ermüdung (7 Tage) und Form, ab heute nach Plan bis zum Renntag. Der «Blockbericht» fasst jeden abgeschlossenen Trainingsblock zusammen: Kilometer, Effizienz, Decoupling, Prognose und was als Nächstes kommt.
 
 ## Schuhe
 
@@ -102,11 +102,11 @@ Profil → Schuhe: Paar mit Namen, bereits gelaufenen Kilometern und Grenze anle
 
 ## Jahreskilometer
 
-Unter der Woche auf der Übersicht steht das laufende Jahr: Laufkilometer, Vergleich zum gleichen Datum im Vorjahr und wie weit du von deinem Wohnort gekommen wärst (Luftlinie) samt nächstem Ziel. Ein Tipp darauf öffnet die Jahresübersicht mit allen Jahren und einer Monatstabelle (km, Läufe, Ø Effizienz, Ø Decoupling). Ab dem 1. Januar erscheint automatisch das neue Jahr; das alte bleibt gespeichert. Den Wohnort trägst du beim Start, im Profil oder direkt in der Jahresübersicht ein.
+Unter der Woche auf «Heute» steht das laufende Jahr: Laufkilometer, Vergleich zum gleichen Datum im Vorjahr und wie weit du von deinem Wohnort gekommen wärst (Luftlinie) samt nächstem Ziel. Ein Tipp darauf öffnet die Jahresübersicht mit allen Jahren und einer Monatstabelle (km, Läufe, Ø Effizienz, Ø Decoupling). Ab dem 1. Januar erscheint automatisch das neue Jahr; das alte bleibt gespeichert. Den Wohnort trägst du beim Start, im Profil oder direkt in der Jahresübersicht ein.
 
 ## Renntag-Plan
 
-Bei jedem kommenden Rennen unter **Ziele** (und in den drei Wochen davor direkt auf der Übersicht sowie in der Tagesansicht des Rennens) öffnet **Renntag-Plan**:
+Bei jedem kommenden Rennen unter **Ziele** (und in den drei Wochen davor direkt auf «Heute» sowie in der Tagesansicht des Rennens) öffnet **Renntag-Plan**:
 - **Pacing:** Ziel-Pace, die ersten Kilometer bewusst etwas langsamer, Zwischenzeiten (Marathon alle 5 km, 10 km jeden Kilometer), Pulsgrenze für die erste Rennhälfte. Ist die Zielzeit bis zum Renntag nicht realistisch oder zeigt ein Renntempo-Test etwas anderes, rechnet der Plan mit einem Tempo, das du halten kannst.
 - **Verpflegung im Rennen:** Kohlenhydrate pro Stunde, Anzahl Gels und bei welchem Kilometer, Trinken.
 - **Essen davor:** Kohlenhydrate laden (mit optionalem Körpergewicht in Gramm), Frühstück.
@@ -156,8 +156,8 @@ Im Browser «Zum Home-Bildschirm» (iPhone) bzw. «App installieren» (Android) 
 
 ## Serie, Meilensteine, Kraft und Hitze
 
-- **Trainings in Folge** (Übersicht): wie viele geplante Einheiten du am Stück durchgeführt und erfasst hast.
-- **Meilensteine** (Fortschritt → Konstanz): Serie und Rekord, längster Lauf, Anzahl Läufe und Kilometer gesamt.
+- **Trainings in Folge** («Heute»): wie viele geplante Einheiten du am Stück durchgeführt und erfasst hast.
+- **Meilensteine** (Analyse → Konstanz): Serie und Rekord, längster Lauf, Anzahl Läufe und Kilometer gesamt.
 - **Kraft & Mobilität:** Zweimal pro Woche steht bei einem lockeren Lauf ein kurzer Kraftblock (Kniebeugen, Ausfallschritte, Wadenheben, Stütz usw.). Abschalten unter **Profil → Kraft & Mobilität**.
 - **Hitze:** Beim Check-in «Heiss (über 25 °C)» wählen. Lockere Läufe werden langsamer angesetzt, Qualitätseinheiten etwas kürzer; laufe nach dem Pulsdeckel.
 - **ⓘ** neben Fachbegriffen erklärt sie in einem Satz.
@@ -172,7 +172,7 @@ Unter **Profil → Darstellung** wählst du **Automatisch** (folgt dem Hell-/Dun
 
 ## Datensicherung
 
-Ist dein Profil nur auf diesem Gerät gespeichert, erinnert dich die Übersicht alle 2 Wochen an eine Sicherung (oder an «Auf allen Geräten nutzen»). Browser löschen Website-Daten manchmal, z. B. Safari nach rund 7 Tagen ohne Nutzung, wenn die App nicht auf dem Home-Bildschirm liegt.
+Ist dein Profil nur auf diesem Gerät gespeichert, erinnert dich «Heute» alle 2 Wochen an eine Sicherung (oder an «Auf allen Geräten nutzen»). Browser löschen Website-Daten manchmal, z. B. Safari nach rund 7 Tagen ohne Nutzung, wenn die App nicht auf dem Home-Bildschirm liegt.
 
 
 **Profil → Datensicherung → Sichern** speichert Plan, Einträge und Bestzeiten als Datei (z. B. in iCloud oder Google Drive). **Wiederherstellen** lädt sie wieder, auch auf einem neuen Gerät. Mach das ab und zu, vor allem ohne Online-Speicher.
@@ -183,14 +183,14 @@ Profile ohne Online-Speicher liegen nur im Browser des Geräts. Wenn du Browserd
 
 ## Wie geht's dir? Krank, erkältet, müde
 
-- In der Übersicht unter der heutigen Einheit: **Gut · Müde · Erschöpft · Erkältet · Krank · Schmerzen** antippen.
+- Auf «Heute» unter der Tageskarte: **Gut · Müde · Erschöpft · Erkältet · Krank · Schmerzen** antippen.
 - **Müde:** heute locker, die nächste harte Einheit eine Wiederholung kürzer. **Erschöpft** (oder zweimal müde in 3 Tagen): heute nur Regeneration, 2 Tage ohne Intensität.
 - **Erkältet** (nur Hals und Nase, kein Fieber): nur locker, höchstens 40 min. **Krank** (Fieber, Gliederschmerzen, Magen-Darm): Ruhe. Der Plan passt die ganze Woche an.
 - Jeden Tag fragt die App «Noch erkältet?». Bist du wieder fit, tippe **«Wieder gut»**. Danach folgen lockere Tage; die erste harte Einheit kommt erst nach zwei beschwerdefreien Läufen.
 
 ## Woche anpassen
 
-- In der Übersicht «Woche anpassen» oder im Trainingsplan bei dieser bzw. nächster Woche.
+- Auf «Heute» «Woche anpassen» oder im Trainingsplan bei dieser bzw. nächster Woche.
 - Tage am Griff ziehen oder zwei Tage nacheinander antippen: Sie werden getauscht, auch Ruhetage.
 - Rot heisst: zwei harte Tage hintereinander. «Vorschlag übernehmen» ordnet es mit möglichst wenig Änderungen.
 - **«Heute geht nicht»**: Die App verschiebt die heutige Einheit selbst auf einen freien Tag oder lässt die unwichtigste weg.
@@ -213,10 +213,19 @@ Profile ohne Online-Speicher liegen nur im Browser des Geräts. Wenn du Browserd
 
 - **Beschwerden im Morgen-Check:** «Ja» wählen, Stelle und Stärke 1–10 antippen. Der Plan reagiert abgestuft.
 - **HRV und Zyklus:** optionale Felder im Morgen-Check.
-- **Fortschritt:** 6 Kacheln mit Zahl, Vergleich und Mini-Grafik; antippen öffnet die Details.
+- **Analyse** (früher «Fortschritt»): oben die **Kilometer-Mauer** des Jahres (ein Stein pro km, 50 pro Reihe), dann 6 Kacheln mit Zahl, Vergleich und Mini-Grafik; antippen öffnet die Details.
   - **Zielkurs:** Prognose gegenüber deiner Zielzeit, Veränderung in 4 Wochen. Ohne Zielzeit: Prognose und Leistungsindex. Details: alle Prognosen, Verlauf des Leistungsindex, Bestzeiten.
   - **Schwelle:** dein gemessenes Schwellentempo bei deinem Schwellenpuls. Bezug: Laktattest, sonst der Wert deiner Pulsuhr (Profil → «Schwelle der Pulsuhr»: Puls, optional Tempo und Datum aus Garmin Connect, Polar, Coros, Suunto …), sonst deine Einheiten. Vor der ersten Tempoeinheit: längster Lauf oder der Wert der Uhr.
   - **Wochenumfang:** Ø der letzten 4 Wochen, Mini-Mauer der letzten 8 Wochen (diese Woche geplant gestrichelt). Details: die Mauer, Woche antippen für ihre Läufe.
   - **Effizienz:** Trend der lockeren und langen Läufe.
   - **Frische:** frisch, ausgeglichen, im Training oder stark ermüdet (Fitness gegenüber Ermüdung). Details: Fitness-Verlauf und Intensität 80/20.
   - **Konstanz:** erledigte geplante Trainings der letzten 4 Wochen, ein Punkt pro Training. Details: pro Woche, Serie und Meilensteine.
+
+## Ziele: Priorität mit einem Tipp
+
+Neben jedem Rennen steht A, B oder C. Antippen wechselt: **A** Hauptziel mit eigenem Vorbereitungsplan, **B** wichtig (in den laufenden Plan eingebaut, mit kurzem Tapering, nur vor dem Hauptziel möglich), **C** Formtest aus dem Training heraus. Passt etwas nicht (z. B. zu wenige Trainingstage), öffnet sich das Formular mit dem Hinweis.
+
+## Trainingsplan als Band
+
+Jede Woche ist ein Farbband: Breite = Kilometer, Farbe = Art der Einheit. Antippen öffnet den Tag. Darunter wie bisher die Liste mit «Woche anpassen».
+

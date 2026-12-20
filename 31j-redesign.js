@@ -33,7 +33,10 @@ function weekBand(w){const t=today(),D=w.days.map((s,i)=>{const d=addD(w.monday,
 function yearWall(){const t=today(),y=t.slice(0,4),cw=monday(t),runs=allRuns().filter(l=>l.done&&!isAlt(l)&&l.date.slice(0,4)===y&&l.date<=t).sort((a,b)=>a.date<b.date?-1:1);
   const st=[];runs.forEach(l=>{const n=Math.round(logKm(l)),m=+l.date.slice(5,7),c=l.date>=cw?'n':m%2?'a':'b';for(let i=0;i<n;i++)st.push(c)});
   const tot=Math.round(runs.reduce((a,l)=>a+logKm(l),0)),wk=runs.length?Math.max(1,Math.ceil((daysBetween(runs[0].date,t)+1)/7)):1;if(!tot)return'';
-  const W=6,H=5,G=1,rows=Math.ceil(st.length/50),cells=st.map((c,i)=>{const r=Math.floor(i/50),x=(i%50)*(W+G)+(r%2?(W+G)/2:0);return`<rect x="${x}" y="${r*(H+G)}" width="${W}" height="${H}" rx="1" class="ws-${c}"/>`}).join('');
+  // built from the bottom: row 1 left → right, row 2 right → left, and so on (like laying bricks); on opening the page stone by stone
+  const W=6,H=5,G=1,rows=Math.ceil(st.length/50),anim=!ui.wallBuilt,step=Math.min(14,2600/Math.max(1,st.length));ui.wallBuilt=true;
+  const cells=st.map((c,i)=>{const r=Math.floor(i/50),k=i%50,col=r%2?49-k:k,x=col*(W+G)+(r%2?(W+G)/2:0),y=(rows-1-r)*(H+G);
+    return`<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="1" class="ws-${c}${anim?' wsa':''}"${anim?` style="animation-delay:${Math.round(i*step)}ms"`:''}/>`}).join('');
   return`<div class="ywall"><div class="yw-h"><span class="yw-k">${T('Kilometer-Mauer','Kilometre wall')} ${y}</span><button class="link" data-act="goVol">${T('Wochen ›','Weeks ›')}</button></div>
     <div class="yw-n">${tot.toLocaleString('de-CH')}<small> km</small></div><div class="yw-s">Ø ${Math.round(tot/wk)} ${T('km pro Woche','km per week')}</div>
     <svg class="yw-svg" viewBox="0 0 ${50*(W+G)+(W+G)/2} ${Math.max(1,rows)*(H+G)}" role="img" aria-label="${T(`Kilometer-Mauer ${y}: ${tot} km, ein Stein pro Kilometer, 50 pro Reihe`,`Kilometre wall ${y}: ${tot} km, one stone per kilometre, 50 per row`)}">${cells}</svg>

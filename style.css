@@ -819,3 +819,6 @@ nav.tabs button[aria-current="page"] svg{background:var(--hot-soft)}
 .ins{background:color-mix(in srgb,var(--tc) 26%,var(--surface));border-color:transparent;border-radius:18px}
 .ins .it{color:var(--ink)}.ins .iv{font-size:22px}
 .season .racecard.main .prio.pA{background:var(--cXf);color:var(--cXb)}
+.yw-svg .wsa{animation:wsIn .28s ease-out both;transform-box:fill-box;transform-origin:center bottom}
+@keyframes wsIn{from{opacity:0;transform:translateY(-6px) scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.yw-svg .wsa{animation:none}}

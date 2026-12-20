@@ -243,7 +243,7 @@ const HOWI={shot:'<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height
 function checkHr(v){return v===''||v==null?null:(+v>=60&&+v<=230?+v:NaN)}
 const ACT={
   menu(){ui.menu=!ui.menu;renderHdr();if(ui.menu){const b=document.querySelector('.umenu button');if(b)b.focus()}},
-  tab(el){ui.menu=false;if(el.dataset.v==='train'&&el.closest('#app'))ui.trainView='log';ui.tab=el.dataset.v;ui.sheet=null;render();window.scrollTo(0,0)},
+  tab(el){ui.menu=false;ui.wallBuilt=false;if(el.dataset.v==='train'&&el.closest('#app'))ui.trainView='log';ui.tab=el.dataset.v;ui.sheet=null;render();window.scrollTo(0,0)},
   ob(el){let v=el.dataset.v;v=v==='true'?true:v==='false'?false:(v!==''&&!isNaN(+v)?+v:v);ui.ob[el.dataset.k]=v;ui.obErr='';render()},
   obNext(){const e=obValidate();ui.obErr=e;if(e){render();return}if(ui.ob.step<5){ui.ob.step++;render();window.scrollTo(0,0)}else obFinish()},
   obDay(el){const i=+el.dataset.v,o=ui.ob;o.daysSel=o.daysSel.includes(i)?o.daysSel.filter(x=>x!==i):[...o.daysSel,i];if(!o.daysSel.includes(o.longDay))o.longDay=null;ui.obErr='';render()},

@@ -1,5 +1,9 @@
 # Versionsverlauf
 
+## 4.7.1 – Dezember 2026
+
+- **Kilometer-Mauer wird gebaut:** von unten nach oben, die erste Reihe von links nach rechts, nach 50 km die nächste Reihe von rechts nach links und so weiter. Beim Öffnen der Analyse setzt sich die Mauer Stein für Stein zusammen (ohne Animation, wenn «Bewegung reduzieren» eingeschaltet ist).
+
 ## 4.7.0 – Dezember 2026 · Neues Design «Farbblock + Stories»
 
 - **Heute** (bisher «Übersicht»): eine Tageskarte in der Farbe der Einheit (grün locker, gelb Schwelle, violett Intervall, rosa lang, grau Ruhe, blau Alternativ, koralle Rennen). Titel statt grosser Zahl, darunter Einlaufen · Hauptteil · Auslaufen mit Pace und Puls, «Fokus heute» und ein Knopf. Mit ‹ › durch die Woche blättern, erledigte Tage zeigen Kilometer, Pace und Bewertung.

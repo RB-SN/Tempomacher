@@ -286,10 +286,11 @@ async function readShots(files){
   try{w=await within(Tz.createWorker(['deu','eng'],1,{workerPath:TESS+'worker.min.js',corePath:TESS_CORE,...(TESS_LANG?{langPath:TESS_LANG,workerBlobURL:false}:{}),
     logger:m=>{if(m.status==='recognizing text')busyTxt(`Screenshot ${cur+1} von ${files.length} wird gelesen … ${Math.round(m.progress*100)} %`);else if(/load|initializ/.test(m.status||''))busyTxt('Texterkennung wird vorbereitet …')},errorHandler:()=>{}}),120000)}
   catch(e){throw new Error(await tessDiag(e))}
-  const texts=[];
-  try{for(cur=0;cur<files.length;cur++){const cv=await prepImg(files[cur]);const r=await w.recognize(cv);texts.push(r.data.text)}}
+  const texts=[],WD=[];
+  try{for(cur=0;cur<files.length;cur++){const cv=await prepImg(files[cur]);const r=await w.recognize(cv);texts.push(r.data.text);WD.push({w:cv.width,h:cv.height,words:(r.data.words||[]).map(o=>({t:o.text,x0:o.bbox.x0,y0:o.bbox.y0,x1:o.bbox.x1,y1:o.bbox.y1,c:Math.round(o.confidence)}))})}}
   finally{w.terminate()}
-  const rs=texts.map(t=>parseShot(t,today()));
+  ui.ocrLast={texts,WD};
+  const rs=texts.map((t,i)=>layoutFix(parseShot(t,today()),WD[i]));
   if(rs.length>=2&&!ui.altPick){const sums=rs.filter(r=>r.date&&r.km&&(r.mov||r.avgPace)&&r.rows<3),dates=[...new Set(sums.map(r=>r.date))].sort();
     if(dates.length>=2){const out=dates.map(d=>{const g=rs.filter(r=>r.date===d),m=mergeShots(g);m.dateFound=true;m.shots=g.length;m.miss=[!m.avgHr&&'Puls',m.gain==null&&'Anstieg'].filter(Boolean);return m});
       return{batch:out,lost:rs.filter(r=>!r.date).length}}}

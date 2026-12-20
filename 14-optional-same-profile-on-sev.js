@@ -55,7 +55,7 @@ function mergeShots(rs){
       const ovG=(rs.find(r=>r.rows<=2&&r.gain!=null)||{}).gain;
       const R=elGap(L.map(l=>{const d=l.dist&&l.dist<=md*3?l.dist:md;return{t:l.pace*d,d,hr:l.hr||null,g:l.gap||null,el:l.el}}),ovG);
       const D0=decFrom(R,R.gainKm!=null?R.gainKm:m.gain!=null&&m.km?m.gain/m.km:null);if(D0){m.dec=D0.dec;m.decNote=D0.why;m.decCh=D0.ch||null;m.decSeg=D0.seg?[ns[D0.seg[0]],ns[D0.seg[1]]]:null}
-      if(ns[0]===1&&!miss){m.lapRows=shotRows(L.map((l,i)=>({dist:R[i].d,time:R[i].t,hr:l.hr})));const km=Math.round(R.reduce((x,r)=>x+r.d,0)*100)/100,tt=Math.round(R.reduce((x,r)=>x+r.t,0)),hw=R.filter(r=>r.hr);
+      if(ns[0]===1&&!miss){m.lapRows=shotRows(L.map((l,i)=>({dist:R[i].d,time:R[i].t,hr:l.hr,num:l.num,conf:l.conf})));const km=Math.round(R.reduce((x,r)=>x+r.d,0)*100)/100,tt=Math.round(R.reduce((x,r)=>x+r.t,0)),hw=R.filter(r=>r.hr);
         // complete split table: its totals win unless an overview screenshot agrees closely (then that one is more precise)
         const lc=L[L.length-1].cum,mv=lc&&Math.abs(lc-tt)<=tt*.03?Math.round(lc):tt;
         if(!(m.km!=null&&Math.abs(m.km-km)<=km*.02))m.km=km;if(!(m.mov&&Math.abs(m.mov-mv)<=mv*.02))m.mov=mv;m.avgPace=m.mov&&m.km?Math.round(m.mov/m.km*10)/10:m.avgPace;
@@ -406,7 +406,7 @@ function renderTabs(){
   t.innerHTML=`<div class="in">${tabs.map(([k,l])=>`<button data-act="tab" data-v="${k}" ${ui.tab===k?'aria-current="page"':''}>${ICONS[k]}${l}</button>`).join('')}</div>`;
 }
 function render(){try{renderInner();addInfo($('#app'))}catch(e){showFatal((e&&e.stack)||e)}}
-const APP_VER='4.3.1';
+const APP_VER='4.4.0';
 const footer=()=>`<footer class="copy">© ${new Date().getFullYear()} Ramon Betschart. Alle Rechte vorbehalten.<br><span style="opacity:.7">Version ${APP_VER}</span></footer>`;
 function renderInner(){
   if(S)migrate();

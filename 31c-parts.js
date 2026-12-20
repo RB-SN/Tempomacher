@@ -162,7 +162,7 @@ async function readRuns(list){if(list.length<2)return readActivity(list[0]);cons
   const c=analyzeActivity(raw);c.src=R[0].src;c.files=R.length;Object.defineProperty(c,'raw',{value:raw,enumerable:false});return c}
 function coreSum(c){return`${coreL(c.kind)} ${T('erkannt','recognised')}: <b>${fk(c.km)} km</b> · ${fmtTime(c.sec)} · Ø ${pace(c.sec/c.km)}${c.hr?T(' · Ø HF ',' · avg. HR ')+c.hr:''}`}
 // lap or split rows from screenshots: distance (km), time (s), heart rate
-function shotRows(L){const R=(L||[]).filter(r=>r&&r.time>0&&r.dist>0).map(r=>({dist:Math.round(r.dist*1000)/1000,time:Math.round(r.time),pace:r.time/r.dist,hr:r.hr||null}));return R.length>=2?R:null}
+function shotRows(L){const R=(L||[]).filter(r=>r&&r.time>0&&r.dist>0).map(r=>({dist:Math.round(r.dist*1000)/1000,time:Math.round(r.time),pace:r.time/r.dist,hr:r.hr||null,conf:r.conf||null,n:r.num!=null?r.num:r.n!=null?r.n:null}));return R.length>=2?R:null}
 // core part from rows of any length: rows that together give the distance (±3 %), else the longest clearly faster group
 function coreFromRows(R,spec){if(!R||R.length<2||spec.sec)return null;const tw=r=>r.time||r.pace*(r.dist||1),pk=(i,j)=>{const S2=R.slice(i,j+1),t=S2.reduce((x,r)=>x+tw(r),0),d=S2.reduce((x,r)=>x+(r.dist||1),0),hs=S2.filter(r=>r.hr);
     let h1=null;if(S2.length>=2){let q=0,dd=0;for(const r of S2){const rd=r.dist||1;if(dd+rd>=d/2){h1=Math.round(q+tw(r)*(d/2-dd)/rd);break}dd+=rd;q+=tw(r)}}

@@ -1,5 +1,13 @@
 # Versionsverlauf
 
+## 4.4.0 – Dezember 2026 · Screenshots zuverlässig lesen
+
+- **Spaltengenau:** Die App liest jetzt die Position jeder Zahl und ordnet sie der Spalte zu, unter deren Überschrift sie steht. Garmin: Ø Pace statt SAP, Ø Puls statt Max. Puls; Strava: Tempo, Anstieg und HF der Zwischenzeiten. Übersichten: jeder Wert gehört zum Label direkt darüber, darunter oder daneben.
+- **Alle Screenshots zählen:** Runden über mehrere Screenshots werden über die Rundennummer zusammengesetzt (auch doppelte und angeschnittene Zeilen, «1» statt «11»), die letzte Teilrunde (z. B. 0.31 km) gehört dazu.
+- **Garmin-Intervalle:** Die Filteransichten Warm up · Laufen · Erholung · Cool Down werden einzeln richtig gelesen, auch ohne «Alle»; Gesamtzeit-Spalte, Summenzeile und fehlende Dezimalpunkte («214» → 2.14 km) werden erkannt.
+- **Prüftabelle:** Nach dem Lesen zeigt die App alle Runden (Runde · km · Pace · Ø Puls). Unsichere Werte sind gelb markiert, jeder Wert lässt sich antippen und korrigieren; Decoupling und Kernteil werden danach neu berechnet. Darunter die Summe der Runden im Vergleich zur Übersicht.
+- Geprüft an echten Garmin- und Strava-Screenshots (Dauerlauf mit 16 Runden, Intervalltraining 4 × 2 min) gegen die bestätigten Werte.
+
 ## 4.3.1 – Dezember 2026
 
 - Fehler behoben: «Fortschritt» brach mit «T2 is not a function» ab, sobald der Verlauf des Leistungsindex angezeigt wurde.

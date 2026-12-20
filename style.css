@@ -762,3 +762,13 @@ nav.tabs button[aria-current="page"] svg{background:var(--hot-soft)}
 .tdsub summary::-webkit-details-marker{display:none}
 .tdfeel .tdsub.rdy{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px}
 .li .t .pill.n{font-size:11px;padding:1px 7px;vertical-align:2px;margin-left:6px}
+/* screenshot check table */
+.srev{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.srev>summary{cursor:pointer;display:flex;gap:8px;align-items:center}
+.srt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+.srt th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:2px 4px}
+.srt td{padding:2px 4px;border-top:1px solid var(--line)}
+.srt tr.dbt td{background:color-mix(in srgb,var(--warn) 18%,transparent)}
+.srin{width:100%;min-width:0;box-sizing:border-box;border:1px solid transparent;background:transparent;color:inherit;font:inherit;padding:5px 4px;border-radius:6px}
+.srin:focus{border-color:var(--hot);background:var(--surface);outline:none}
+.pill.warn{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}

@@ -1,5 +1,14 @@
 # Versionsverlauf
 
+## 4.7.0 – Dezember 2026 · Neues Design «Farbblock + Stories»
+
+- **Heute** (bisher «Übersicht»): eine Tageskarte in der Farbe der Einheit (grün locker, gelb Schwelle, violett Intervall, rosa lang, grau Ruhe, blau Alternativ, koralle Rennen). Titel statt grosser Zahl, darunter Einlaufen · Hauptteil · Auslaufen mit Pace und Puls, «Fokus heute» und ein Knopf. Mit ‹ › durch die Woche blättern, erledigte Tage zeigen Kilometer, Pace und Bewertung.
+- **Einheit:** oben in der Farbe der Einheit, Titel gross, Strukturbalken (Ein-, Haupt-, Auslaufteil), jeder Abschnitt mit Pace und Puls.
+- **Trainingsplan:** jede Woche als Farbband (Breite = Kilometer), antippen öffnet den Tag; Liste und «Woche anpassen» bleiben.
+- **Ziele:** Rennen als Saison-Strecke, das Hauptziel als Koralle-Karte; Priorität A/B/C mit einem Tipp.
+- **Analyse** (bisher «Fortschritt»): oben die Kilometer-Mauer des Jahres (1 Stein = 1 km, 50 pro Reihe, Monate hell/dunkel, diese Woche koralle); die Kacheln als Farbblöcke.
+- Alles Bisherige bleibt: Morgen-Check, Tagesgefühl, Wochenleiste, Neuigkeiten, Wetter, alle Analysen, Monatskalender, Rechner und Wissen.
+
 ## 4.6.0 – Dezember 2026 · Fokus und klare Vorgaben
 
 - **Fokus heute:** Jede Einheit hat einen persönlichen Fokuspunkt aus deinen letzten 4 Wochen, z. B. «Puls unter 149 halten: in 3 der letzten 4 lockeren Läufe lagst du darüber», «Gleichmässiger starten: die letzte Wiederholung war 8 s/km langsamer» oder «Deine Grundlage trägt: ab km 10 trinken». Auf der Startseite und in der Einheit.

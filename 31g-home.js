@@ -13,7 +13,7 @@ function raceChip(){const t=today(),m=mainRace(S);if(!m||m.date<t)return'';const
   return`<button class="hchip${k?' c-'+k.st:''}" data-act="tab" data-v="races"><span class="hci">⚑</span><span><b>${esc(m.name)}</b> · ${d===0?T('heute','today'):d+T(' T.',' d')}${p?' · '+(p.now-p.pot>=20?T('realistisch ','realistic '):T('Prognose ','prediction '))+fmtTime(p.now):''}${k?` · <em>${k.txt}</em>`:''}</span></button>`}
 function newsChip(){const n=newsItems().length;return`<button class="hchip${n?' hot':''}" data-act="newsOpen"><span class="hci">${n?n:'›'}</span><span>${n?(n===1?T('Neuigkeit','news item'):T('Neuigkeiten','news')):T('Ausblick & Rückblick','Outlook & review')}</span></button>`}
 // the card for today: session + «how are you?» + optional morning check
-function todayBlock3(){const t=today(),P=S.pause,paused=P&&P.from<=t&&P.to>=t,tile=todayTile();if(!tile)return'';
+function todayBlock3(){const t=today(),P=S.pause,paused=P&&P.from<=t&&P.to>=t,tile=storyCard();if(!tile)return'';
   if(t<S.plan.startMonday||paused)return tile;const ci=S.checkins[t];
   const ck=ci?(ci.ready!=null?`<div class="tdci rdy" style="--rc:${readyCol(ci.ready)}"><span class="rdot">${ci.ready}</span><span><b>${readyLbl(ci.ready)}</b> · ${readyTxt(ci.ready)}</span><button class="link" data-act="redoCheckin">${T('Ändern','Change')}</button></div>`:`<div class="tdci">${ciDone(ci)}</div>`)
     :`<details class="tdci cid" ${ui.ciOpen?'open':''}><summary><span><b>${T('Morgen-Check','Morning check')}</b> <span class="hint">${T('optional · Schlaf, Beine, Ruhepuls','optional · sleep, legs, resting HR')}</span></span><span class="chev">${CHEV}</span></summary>${ciForm(true)}</details>`;

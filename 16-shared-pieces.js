@@ -54,9 +54,9 @@ function sessCard(date,s,label){
   const zc=s&&s.type!=='rest'?`--zc:var(--${s.zone.toLowerCase()})`:'--zc:var(--z1)';
   if(!s)return`<div class="sess"><div class="sess-top" style="${zc}"><div class="sess-k"><div class="label" style="color:var(--band-muted)">${label} · ${fdate(date)}</div><div class="sess-km">0<small>km</small></div><div class="sess-t">Ruhetag</div></div></div>
     <div class="sess-b"><p class="note" style="margin:0">Erholung ist Training: in den Pausen passt sich der Körper an. Gut schlafen, genug essen, eventuell 10 min Mobilisation.</p></div></div>`;
-  return`<div class="sess"><div class="sess-top" style="${zc}">${s.type!=='rest'?trailSVG(5,5,'rgba(255,255,255,.13)','none').replace('class="trail"','class="sessprints"'):''}${s.type==='alt'||s.type==='race'?`<span class="sess-tag">${s.type==='alt'?'Alternativ':'Wettkampf'}</span>`:''}<div class="sess-k"><div class="label" style="color:var(--band-muted)">${label} · ${fdate(date)}</div>
+  return`<div class="sess c${catOf(s)}"><div class="sess-top" style="${zc};${catVars(catOf(s))}">${s.type!=='rest'?trailSVG(5,5,'rgba(255,255,255,.13)','none').replace('class="trail"','class="sessprints"'):''}${s.type==='alt'||s.type==='race'?`<span class="sess-tag">${s.type==='alt'?'Alternativ':'Wettkampf'}</span>`:''}<div class="sess-k"><div class="label" style="color:var(--band-muted)">${label} · ${fdate(date)}</div>
     <div class="sess-km">${big}<small>${unit}</small></div><div class="sess-t">${esc(s.title)}</div></div></div>
-    <div class="sess-b">${s.tag?`<div class="tagline" style="margin:0 0 8px">${esc(s.tag)}</div>`:''}${sessionChips(s)}${whyToday(date,s)}${focusHTML(date,s)}
+    <div class="sess-b">${segBar(s)?`<div class="sess-seg">${segBar(s)}</div>`:''}${s.tag?`<div class="tagline" style="margin:0 0 8px">${esc(s.tag)}</div>`:''}${sessionChips(s)}${whyToday(date,s)}${focusHTML(date,s)}
     ${structHTML(s)}${capHint(s)?`<p class="caphint">${capHint(s)}</p>`:''}${s.note?`<p class="note">${esc(s.note)}</p>`:''}${addonHTML(s,date)}</div></div>`;
 }
 function weekLane(mon,title){

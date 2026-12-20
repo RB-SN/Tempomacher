@@ -775,3 +775,47 @@ nav.tabs button[aria-current="page"] svg{background:var(--hot-soft)}
 .focus{margin:10px 0 2px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--accent,#FF5E4B);font-size:14.5px;line-height:1.45}.focus b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
 .tfocus{display:block;margin:10px 0 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.14);font-size:13.5px;line-height:1.4;text-align:left}.tfocus b{margin-right:4px}
 .struct .pm{display:block;font-size:13px;color:var(--ink-2,#6b6b6b);margin-top:2px}.struct .pm.main{color:inherit;font-weight:600}
+/* ==== 4.7.0 design «colour block + stories» ==== */
+:root{--cEb:#1D9E75;--cEf:#04342C;--cTb:#EF9F27;--cTf:#412402;--cIb:#534AB7;--cIf:#FFFFFF;--cLb:#F09595;--cLf:#501313;--cRb:#D9D5CE;--cRf:#2C2C2C;--cAb:#378ADD;--cAf:#042C53;--cXb:#FF5E4B;--cXf:#3A0C05}
+:root[data-theme="dark"]{--cRb:#2C2F34;--cRf:#EFEFEF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--cRb:#2C2F34;--cRf:#EFEFEF}}
+.story{display:flex;flex-direction:column;gap:10px}
+.sc-bar{display:flex;align-items:center;gap:8px}
+.sc-nav{min-width:52px;height:44px;border-radius:22px;border:0;background:var(--sunk);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:0 12px}
+.sc-nav:disabled{opacity:.35;cursor:default}
+.sc-segs{flex:1;display:flex;gap:4px}.sc-segs i{flex:1;height:4px;border-radius:2px;background:var(--line)}.sc-segs i.p{background:var(--muted)}.sc-segs i.on{background:var(--ink)}
+.sc{background:var(--cb);color:var(--cf);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:4px}
+.sc-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sc-tag{background:var(--cf);color:var(--cb);border-radius:999px;padding:5px 12px;letter-spacing:.02em}
+.sc-t{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.02;letter-spacing:-.01em;margin-top:12px}
+.sc-s{font-size:15px;font-weight:600}
+.sc-parts{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.sc-p{border-radius:14px;padding:9px 12px;background:color-mix(in srgb,var(--cf) 12%,transparent);font-size:14px;line-height:1.35}
+.sc-p b{display:block;font-size:13px;margin-top:2px}.sc-p.m{background:color-mix(in srgb,var(--cf) 20%,transparent)}
+.sc-f{margin-top:10px;border:1.5px solid var(--cf);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
+.sc-f b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.sc-go,.sc-done{margin-top:14px;border:0;border-radius:999px;padding:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:var(--cf);color:var(--cb)}
+.sc-done{background:transparent;border:1.5px solid var(--cf);color:var(--cf);font-size:14px}
+.sess .sess-top{background:var(--cb,var(--band));color:var(--cf,var(--on-band))}
+.sess .sess-top .label{color:inherit!important;opacity:.85}
+.sess .sess-km{font-size:40px}.sess .sess-t{font-family:var(--display);font-size:30px;line-height:1.05;font-weight:700}
+.sess .sessprints{display:none}
+.sess-seg{margin:0 0 10px}.sess-seg>*{display:flex}
+.wband{display:flex;gap:3px;margin:2px 12px 10px;height:40px}
+.wb{flex-basis:0;min-width:18px;border:0;border-radius:8px;background:var(--cb);color:var(--cf);font:inherit;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 0 4px}
+.wb.ok{opacity:.55}.wb.now{outline:2px solid var(--ink);outline-offset:2px}
+.prio{width:34px;height:34px;border-radius:50%;border:0;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.prio.pA{background:var(--cXb);color:var(--cXf)}.prio.pB{background:#FAC775;color:#412402}.prio.pC{background:var(--sunk);color:var(--ink)}
+.season{position:relative;padding-left:22px}.season:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.season .racecard{position:relative}.season .racecard:before{content:"";position:absolute;left:-20px;top:22px;width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.season .racecard.main:before{left:-22px;width:14px;height:14px;background:var(--cXb)}
+.season .racecard.main{background:var(--cXb);color:var(--cXf);border-color:transparent}.season .racecard.main .muted,.season .racecard.main .hint,.season .racecard.main .label{color:inherit;opacity:.85}
+.ywall{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px}
+.yw-h{display:flex;justify-content:space-between;align-items:center}.yw-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cEb)}
+.yw-n{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin-top:6px}.yw-n small{font-size:18px;color:var(--muted)}
+.yw-s{font-size:13px;color:var(--muted)}.yw-svg{display:block;width:100%;height:auto;margin-top:12px}
+.ws-a{fill:#0F6E56}.ws-b{fill:#5DCAA5}.ws-n{fill:var(--cXb);background:var(--cXb)}
+.yw-l{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}.yw-l i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.ins{background:color-mix(in srgb,var(--tc) 26%,var(--surface));border-color:transparent;border-radius:18px}
+.ins .it{color:var(--ink)}.ins .iv{font-size:22px}
+.season .racecard.main .prio.pA{background:var(--cXf);color:var(--cXb)}

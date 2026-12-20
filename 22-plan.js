@@ -25,6 +25,6 @@ function planHTML(){
     return`${div}<div class="wk ${w.monday===cur?'cur':''} ${far?'far':''}"><button class="wk-h" ${far?'disabled':`data-act="toggleW" data-v="${w.monday}" aria-expanded="${open}"`}>
       <span><span class="row" style="gap:8px"><span class="wn">${wn}</span>${ph}</span><span class="muted" style="font-size:13px">${far?`${fshort(w.monday)}–${fshort(addD(w.monday,6))}`:`${fdate(w.monday)} – ${fdate(addD(w.monday,6))}`}${races.length?' · ⚑ '+races.join(', '):''}</span></span>
       <span class="num" style="font-size:20px;text-align:right">${fk(w.km)} km${done?`<br><span class="muted" style="font-size:13px">${fk(r05(done))} gelaufen</span>`:''}</span></button>
-      ${far?`<div class="wkfar hint">${T('Einheiten ab','Sessions from')} ${fdate(addD(w.monday,-7))}${T(', bis dahin passt sich der Plan an',', the plan adapts until then')}</div>`:''}${open?`<div class="wk-b">${wkBtn(w)}<div class="list">${w.days.map((s,k)=>s?dayRow(addD(w.monday,k),s):'').join('')||'<p class="muted" style="padding:10px">Keine Einheiten.</p>'}</div></div>`:''}</div>`}).join('')}</div>`;
+      ${far?'':weekBand(w)}${far?`<div class="wkfar hint">${T('Einheiten ab','Sessions from')} ${fdate(addD(w.monday,-7))}${T(', bis dahin passt sich der Plan an',', the plan adapts until then')}</div>`:''}${open?`<div class="wk-b">${wkBtn(w)}<div class="list">${w.days.map((s,k)=>s?dayRow(addD(w.monday,k),s):'').join('')||'<p class="muted" style="padding:10px">Keine Einheiten.</p>'}</div></div>`:''}</div>`}).join('')}</div>`;
 }
 

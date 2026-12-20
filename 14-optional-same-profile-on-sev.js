@@ -402,11 +402,11 @@ function renderHdr(){
 }
 function renderTabs(){
   const t=$('#tabs');if(!S||(!CU&&!S.demo)){t.hidden=true;return}t.hidden=false;
-  const tabs=[['home','Übersicht'],['train','Training'],['form',T('Fortschritt','Progress')],['races',T('Ziele','Goals')]];
+  const tabs=[['home',T('Heute','Today')],['train','Training'],['form',T('Analyse','Analysis')],['races',T('Ziele','Goals')]];
   t.innerHTML=`<div class="in">${tabs.map(([k,l])=>`<button data-act="tab" data-v="${k}" ${ui.tab===k?'aria-current="page"':''}>${ICONS[k]}${l}</button>`).join('')}</div>`;
 }
 function render(){try{renderInner();addInfo($('#app'))}catch(e){showFatal((e&&e.stack)||e)}}
-const APP_VER='4.6.0';
+const APP_VER='4.7.0';
 const footer=()=>`<footer class="copy">© ${new Date().getFullYear()} Ramon Betschart. Alle Rechte vorbehalten.<br><span style="opacity:.7">Version ${APP_VER}</span></footer>`;
 function renderInner(){
   if(S)migrate();
